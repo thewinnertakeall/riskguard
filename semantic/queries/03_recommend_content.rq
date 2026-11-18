@@ -1,0 +1,22 @@
+PREFIX rg: <http://riskguard.org/ontology#>
+SELECT ?riskCode ?riskName ?category ?riskLevel ?riskScore ?matchScore ?reasons
+WHERE {
+  VALUES ?userCode { "__USER_CODE__" }
+  ?user a rg:User ; rg:code ?userCode .
+  ?risk a rg:Risk ; rg:code ?riskCode ; rg:name ?riskName ;
+        rg:riskScore ?riskScore ; rg:riskLevel ?riskLevel .
+  OPTIONAL { ?risk rg:category ?category }
+
+  FILTER NOT EXISTS { ?user rg:hasViewed ?risk }
+
+  BIND(IF(EXISTS { ?user rg:worksInArea ?a . ?risk rg:belongsToArea ?a }, 2, 0) AS ?areaMatch)
+  BIND(IF(EXISTS { ?user rg:responsibleFor ?p . ?risk rg:belongsToProcess ?p }, 2, 0) AS ?processMatch)
+  BIND(IF(EXISTS { ?user rg:interestedInCategory ?cat . ?risk rg:category ?cat }, 1, 0) AS ?categoryMatch)
+  BIND(?areaMatch + ?processMatch + ?categoryMatch AS ?matchScore)
+  BIND(REPLACE(CONCAT(IF(?areaMatch > 0, "área, ", ""),
+                      IF(?processMatch > 0, "proceso, ", ""),
+                      IF(?categoryMatch > 0, "categoría, ", "")),
+               ",\\s*$", "") AS ?reasons)
+  FILTER(?matchScore > 0)
+}
+ORDER BY DESC(?matchScore) DESC(?riskScore) ?riskCode

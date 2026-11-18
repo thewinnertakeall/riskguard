@@ -1,111 +1,106 @@
-@prefix rg: <http://riskguard.org/ontology#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rg:      <http://riskguard.org/ontology#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 
 # ============================================================
-# ONTOLOGY DECLARATION
+# DECLARACIÓN Y METADATOS DE LA ONTOLOGÍA
 # ============================================================
 <http://riskguard.org/ontology> a owl:Ontology ;
-    rdfs:label "RiskGuard Occupational Risk Ontology" ;
-    rdfs:comment "Ontología OWL-DL para la gestión semántica de riesgos ocupacionales e ISO 31000" ;
-    owl:versionInfo "1.0.0" .
+    rdfs:label "RiskGuard Occupational Risk Ontology"@es ;
+    rdfs:comment "Ontología OWL-DL para la gestión semántica de riesgos, controles, amenazas y evaluaciones (ISO 31000)."@es ;
+    owl:versionInfo "1.1.0" ;
+    dc:title "Ontología Completa de Gestión de Riesgos RiskGuard"@es ;
+    dc:creator "Equipo de Arquitectura e Ingeniería RiskGuard" ;
+    dcterms:created "2026-03-01"^^xsd:date ;
+    dcterms:modified "2026-03-30"^^xsd:date .
 
 # ============================================================
-# CLASSES (TBox)
+# TAXONOMÍA DE CLASES (TBox)
 # ============================================================
+# --- Jerarquía de Riesgos ---
 rg:Risk a owl:Class ;
-    rdfs:label "Riesgo" ;
-    rdfs:comment "Un evento incierto que puede impactar los objetivos de la organización." .
+    rdfs:label "Riesgo"@es ;
+    rdfs:comment "Un evento incierto que puede impactar los objetivos de la organización."@es .
 
 rg:TechnologicalRisk a owl:Class ;
     rdfs:subClassOf rg:Risk ;
-    rdfs:label "Riesgo Tecnológico" .
+    rdfs:label "Riesgo Tecnológico"@es .
 
 rg:SocialRisk a owl:Class ;
     rdfs:subClassOf rg:Risk ;
-    rdfs:label "Riesgo Social" .
+    rdfs:label "Riesgo Social"@es .
 
 rg:NaturalRisk a owl:Class ;
     rdfs:subClassOf rg:Risk ;
-    rdfs:label "Riesgo Natural" .
+    rdfs:label "Riesgo Natural"@es .
 
-# Inferred Classes
-rg:CriticalRisk a owl:Class ;
-    rdfs:subClassOf rg:Risk ;
-    rdfs:label "Riesgo Crítico" .
-
-rg:PriorityRisk a owl:Class ;
-    rdfs:subClassOf rg:CriticalRisk ;
-    rdfs:label "Riesgo Prioritario" .
+# --- Clases del Dominio de Riesgo ---
+rg:Hazard a owl:Class ;
+    rdfs:label "Peligro o Amenaza"@es ;
+    rdfs:comment "Fuente, situación o acto con potencial de causar daño."@es .
 
 rg:Control a owl:Class ;
-    rdfs:label "Control" .
+    rdfs:label "Control de Riesgo"@es ;
+    rdfs:comment "Medida, política o salvaguarda diseñada para mitigar un riesgo."@es .
 
-rg:Incident a owl:Class ;
-    rdfs:label "Incidente" .
+rg:Impact a owl:Class ;
+    rdfs:label "Consecuencia o Impacto"@es ;
+    rdfs:comment "Resultado de un evento de riesgo que afecta a los activos o personas."@es .
 
-rg:Cause a owl:Class ;
-    rdfs:label "Causa" .
+rg:RiskAssessment a owl:Class ;
+    rdfs:label "Evaluación de Riesgo"@es ;
+    rdfs:comment "Proceso global de identificación, análisis y valoración del riesgo."@es .
 
-rg:Process a owl:Class ;
-    rdfs:label "Proceso" .
-
-rg:Area a owl:Class ;
-    rdfs:label "Área" .
-
-rg:Location a owl:Class ;
-    rdfs:label "Ubicación" .
+rg:RiskOwner a owl:Class ;
+    rdfs:label "Responsable del Riesgo"@es ;
+    rdfs:comment "Persona o entidad con la responsabilidad y autoridad para gestionar el riesgo."@es .
 
 # ============================================================
-# OBJECT PROPERTIES (Relaciones)
+# PROPIEDADES DE OBJETO (Relaciones entre Clases)
 # ============================================================
 rg:hasControl a owl:ObjectProperty ;
+    rdfs:label "tiene control asignado"@es ;
     rdfs:domain rg:Risk ;
-    rdfs:range rg:Control ;
-    rdfs:label "tiene control" .
+    rdfs:range rg:Control .
 
-rg:hasIncident a owl:ObjectProperty ;
+rg:causedByHazard a owl:ObjectProperty ;
+    rdfs:label "causado por amenaza"@es ;
     rdfs:domain rg:Risk ;
-    rdfs:range rg:Incident ;
-    rdfs:label "tiene incidente registrado" .
+    rdfs:range rg:Hazard .
 
-rg:hasCause a owl:ObjectProperty ;
+rg:generatesImpact a owl:ObjectProperty ;
+    rdfs:label "genera impacto"@es ;
     rdfs:domain rg:Risk ;
-    rdfs:range rg:Cause ;
-    rdfs:label "es provocado por la causa" .
+    rdfs:range rg:Impact .
 
-rg:belongsToProcess a owl:ObjectProperty ;
+rg:managedBy a owl:ObjectProperty ;
+    rdfs:label "es gestionado por"@es ;
     rdfs:domain rg:Risk ;
-    rdfs:range rg:Process .
+    rdfs:range rg:RiskOwner .
 
-rg:belongsToArea a owl:ObjectProperty ;
+rg:evaluatedIn a owl:ObjectProperty ;
+    rdfs:label "evaluado en"@es ;
     rdfs:domain rg:Risk ;
-    rdfs:range rg:Area .
-
-rg:locatedIn a owl:ObjectProperty ;
-    rdfs:range rg:Location .
+    rdfs:range rg:RiskAssessment .
 
 # ============================================================
-# DATATYPE PROPERTIES (Atributos Tipados)
+# PROPIEDADES DE DATOS (Atributos)
 # ============================================================
-rg:riskScore a owl:DatatypeProperty ;
+rg:impactLevel a owl:DatatypeProperty ;
+    rdfs:label "nivel de impacto"@es ;
     rdfs:domain rg:Risk ;
     rdfs:range xsd:integer .
 
-rg:probability a owl:DatatypeProperty ;
+rg:probabilityLevel a owl:DatatypeProperty ;
+    rdfs:label "nivel de probabilidad"@es ;
     rdfs:domain rg:Risk ;
     rdfs:range xsd:integer .
 
-rg:impact a owl:DatatypeProperty ;
+rg:riskCode a owl:DatatypeProperty ;
+    rdfs:label "código del riesgo"@es ;
     rdfs:domain rg:Risk ;
-    rdfs:range xsd:integer .
-
-rg:severity a owl:DatatypeProperty ;
-    rdfs:domain rg:Incident ;
     rdfs:range xsd:string .
-
-rg:requiresPriorityAttention a owl:DatatypeProperty ;
-    rdfs:domain rg:Risk ;
-    rdfs:range xsd:boolean .

@@ -1,6 +1,8 @@
 from pathlib import Path
 
-from rdflib import Graph
+from rdflib import Graph, Literal
+
+from semantic.storage import RDFStorage
 
 from domain.interfaces.semantic_repository import (
     SemanticRepository
@@ -44,7 +46,10 @@ class RDFSemanticRepository(SemanticRepository):
             ontology_file or ONTOLOGY_FILE
         )
 
+        self.storage = RDFStorage(self.rdf_file)
+
     def _load_graph(self):
+        """Load ontology and persistent RDF data."""
         graph = Graph()
 
         if self.ontology_file.exists():
@@ -54,10 +59,7 @@ class RDFSemanticRepository(SemanticRepository):
             )
 
         if self.rdf_file.exists():
-            graph.parse(
-                str(self.rdf_file),
-                format="turtle"
-            )
+            graph += self.storage.load()
 
         return graph
 
@@ -97,7 +99,7 @@ class RDFSemanticRepository(SemanticRepository):
         results = list(
             graph.query(
                 query,
-                initBindings={"target": code}
+                initBindings={"target": Literal(code)}
             )
         )
 
@@ -155,7 +157,7 @@ class RDFSemanticRepository(SemanticRepository):
 
         results = graph.query(
             query,
-            initBindings={"target": risk_uri}
+            initBindings={"target": Literal(risk_uri)}
         )
 
         return [
@@ -204,7 +206,7 @@ class RDFSemanticRepository(SemanticRepository):
 
         results = graph.query(
             query,
-            initBindings={"target": risk_uri}
+            initBindings={"target": Literal(risk_uri)}
         )
 
         controls = []
@@ -273,7 +275,7 @@ class RDFSemanticRepository(SemanticRepository):
 
         results = graph.query(
             query,
-            initBindings={"target": risk_uri}
+            initBindings={"target": Literal(risk_uri)}
         )
 
         incidents = []
@@ -362,17 +364,10 @@ class RDFSemanticRepository(SemanticRepository):
         }
 
     def get_graph_status(self):
-        if not self.rdf_file.exists():
-            return {
-                "status": "missing",
-                "triples": 0,
-                "file": str(self.rdf_file),
-            }
-
-        graph = self._load_graph()
+        status = self.storage.status()
 
         return {
-            "status": "available",
-            "triples": len(graph),
-            "file": str(self.rdf_file),
+            "status": status["status"],
+            "triples": status["triples"],
+            "file": status["rdf_file"],
         }

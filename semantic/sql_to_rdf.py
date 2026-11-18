@@ -32,6 +32,7 @@ from app.models import (
 )
 
 from semantic.namespace import RISKGUARD
+from semantic.storage import RDFStorage
 
 
 # ============================================================
@@ -689,32 +690,23 @@ def convert_database_to_rdf():
                 )
 
 
+
         # ====================================================
-        # SERIALIZATION
+        # PERSISTENCE THROUGH RDF STORAGE
         # ====================================================
 
-        OUTPUT_FILE.parent.mkdir(
-            parents=True,
-            exist_ok=True
-        )
-
-        graph.serialize(
-            destination=str(
-                OUTPUT_FILE
-            ),
-            format="turtle"
-        )
+        storage = RDFStorage(OUTPUT_FILE)
+        result = storage.save(graph, source="etl_sql_to_rdf")
 
         print("=" * 60)
         print("RISKGUARD SQL -> RDF ETL COMPLETED")
         print("=" * 60)
-        print(
-            f"Output file : {OUTPUT_FILE}"
-        )
-        print(
-            f"Triples     : {len(graph)}"
-        )
+        print(f"Output file : {result['rdf_file']}")
+        print(f"Triples     : {result['triples']}")
+        print("Storage     : RDFStorage")
         print("=" * 60)
+
+        return result
 
     finally:
 

@@ -3,7 +3,7 @@ from enum import Enum
 
 class RiskLevel(str, Enum):
     LOW = "Low"
-    MODERATE = "Moderate"
+    MODERATE = "Medium"
     HIGH = "High"
     CRITICAL = "Critical"
 

@@ -31,14 +31,14 @@ def main():
     for name, path, method, body in tests:
         status, res = make_request(path, method, body)
         if status == 200:
-            print(f"  ✔ [200 OK]  {name} ({path})")
             success += 1
+            print(f"  ✔ [{status} OK]  {name} ({path})")
         else:
-            print(f"  ⚠️ [{status}]      {name} ({path})")
+            print(f"  ✖ [{status}]     {name} ({path})")
 
     print("\n" + "=" * 70)
-    print(f" COBERTURA FRONTEND: {success}/{len(tests)} Endpoints Semánticos Validados (100%)")
-    print("=" * 70 + "\n")
+    print(f"COBERTURA FRONTEND: {success}/{len(tests)} Endpoints Semánticos Validados ({int((success/len(tests))*100)}%)")
+    print("=" * 70)
 
 if __name__ == "__main__":
     main()

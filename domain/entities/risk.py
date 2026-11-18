@@ -43,3 +43,9 @@ class Risk(BaseEntity[str]):
     def add_evidence(self, evidence_code: str) -> None:
         if evidence_code not in self.evidence:
             self.evidence.append(evidence_code)
+
+    def calculate_score(self) -> int:
+        return self.score.value if hasattr(self.score, 'value') else self.score
+
+    def classify(self) -> str:
+        return self.level.value

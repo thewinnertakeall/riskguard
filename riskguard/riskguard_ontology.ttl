@@ -1,0 +1,154 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rg: <http://riskguard.org/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+rg:R-01 a rg:ContenidoRiesgo ;
+    rdfs:label "Exposición a Ruido Industrial > 85dB" ;
+    rg:category "Físico" ;
+    rg:isoRef "ISO 45001 / A.8.1" ;
+    rg:mitigadoPor rg:C-01,
+        rg:C-02 ;
+    rg:severity "Alto" .
+
+rg:R-02 a rg:ContenidoRiesgo ;
+    rdfs:label "Trabajo en Alturas sin Línea de Vida" ;
+    rg:category "Mecánico" ;
+    rg:isoRef "ISO 45001 / A.8.1.2" ;
+    rg:mitigadoPor rg:C-03,
+        rg:C-04 ;
+    rg:severity "Crítico" .
+
+rg:R-03 a rg:ContenidoRiesgo ;
+    rdfs:label "Manipulación de Solventes Químicos" ;
+    rg:category "Químico" ;
+    rg:isoRef "ISO 45001 / A.8.1" ;
+    rg:mitigadoPor rg:C-05 ;
+    rg:severity "Alto" .
+
+rg:R-04 a rg:ContenidoRiesgo ;
+    rdfs:label "Sobrecarga Postural en Línea de Ensamble" ;
+    rg:category "Ergonómico" ;
+    rg:isoRef "ISO 45001 / A.6.1" ;
+    rg:severity "Medio" .
+
+rg:R-05 a rg:ContenidoRiesgo ;
+    rdfs:label "Falla de Aislamiento en Tableros Eléctricos" ;
+    rg:category "Eléctrico" ;
+    rg:isoRef "ISO 27001 / A.11.1" ;
+    rg:mitigadoPor rg:C-06 ;
+    rg:severity "Crítico" .
+
+rg:R-06 a rg:ContenidoRiesgo ;
+    rdfs:label "Acceso No Autorizado a Sala de Servidores OT" ;
+    rg:category "Ciber-Físico" ;
+    rg:isoRef "ISO 27001 / A.9.1" ;
+    rg:mitigadoPor rg:C-07 ;
+    rg:severity "Alto" .
+
+rg:R-07 a rg:ContenidoRiesgo ;
+    rdfs:label "Fatiga Térmica en Zona de Calderas" ;
+    rg:category "Físico" ;
+    rg:isoRef "ISO 45001 / A.8.1" ;
+    rg:mitigadoPor rg:C-08 ;
+    rg:severity "Alto" .
+
+rg:R-08 a rg:ContenidoRiesgo ;
+    rdfs:label "Atropello por Montacargas en Pasillo Logístico" ;
+    rg:category "Locativo" ;
+    rg:isoRef "ISO 45001 / A.8.1.2" ;
+    rg:mitigadoPor rg:C-09 ;
+    rg:severity "Alto" .
+
+rg:R-09 a rg:ContenidoRiesgo ;
+    rdfs:label "Exposición a Material Particulado PM2.5" ;
+    rg:category "Químico" ;
+    rg:isoRef "ISO 45001 / A.8.1" ;
+    rg:mitigadoPor rg:C-10 ;
+    rg:severity "Medio" .
+
+rg:U-01 a rg:Usuario ;
+    rdfs:label "Carlos Méndez" ;
+    rg:role "Ingeniero SST" ;
+    rg:tieneInteres "Químico" .
+
+rg:U-02 a rg:Usuario ;
+    rdfs:label "Laura Gómez" ;
+    rg:role "Auditora ISO 27001" ;
+    rg:tieneInteres "Ciber-Físico" .
+
+rg:U-03 a rg:Usuario ;
+    rdfs:label "Andrés Rojas" ;
+    rg:role "Supervisor de Planta" ;
+    rg:tieneInteres "Mecánico" .
+
+rg:mitigadoPor a owl:ObjectProperty .
+
+rg:tieneInteres a owl:ObjectProperty .
+
+rg:C-01 a rg:ControlRecomendado ;
+    rdfs:label "Protectores Auditivos Tipo Copa" ;
+    rg:controlType "EPP" ;
+    rg:implemented true ;
+    rg:rating 4.2e+00 .
+
+rg:C-02 a rg:ControlRecomendado ;
+    rdfs:label "Encerramiento Acústico de Compresores" ;
+    rg:controlType "Ingeniería" ;
+    rg:implemented false ;
+    rg:rating 4.9e+00 .
+
+rg:C-03 a rg:ControlRecomendado ;
+    rdfs:label "Arnés de Cuerpo Completo y Eslinga" ;
+    rg:controlType "EPP" ;
+    rg:implemented true ;
+    rg:rating 4.8e+00 .
+
+rg:C-04 a rg:ControlRecomendado ;
+    rdfs:label "Permiso de Trabajo en Alturas" ;
+    rg:controlType "Administrativo" ;
+    rg:implemented true ;
+    rg:rating 4.5e+00 .
+
+rg:C-05 a rg:ControlRecomendado ;
+    rdfs:label "Campana de Extracción Localizada" ;
+    rg:controlType "Ingeniería" ;
+    rg:implemented true ;
+    rg:rating 4.9e+00 .
+
+rg:C-06 a rg:ControlRecomendado ;
+    rdfs:label "Bloqueo y Etiquetado (LOTO)" ;
+    rg:controlType "Administrativo" ;
+    rg:implemented true ;
+    rg:rating 4.7e+00 .
+
+rg:C-07 a rg:ControlRecomendado ;
+    rdfs:label "Control Biométrico y Registro de Visitas" ;
+    rg:controlType "Ingeniería" ;
+    rg:implemented true ;
+    rg:rating 4.8e+00 .
+
+rg:C-08 a rg:ControlRecomendado ;
+    rdfs:label "Puntos de Hidratación y Pausas Activas" ;
+    rg:controlType "Administrativo" ;
+    rg:implemented true ;
+    rg:rating 4.3e+00 .
+
+rg:C-09 a rg:ControlRecomendado ;
+    rdfs:label "Demarcación Peatonal y Alarmas de Reversa" ;
+    rg:controlType "Ingeniería" ;
+    rg:implemented true ;
+    rg:rating 4.6e+00 .
+
+rg:C-10 a rg:ControlRecomendado ;
+    rdfs:label "Respiradores N95 Certificados" ;
+    rg:controlType "EPP" ;
+    rg:implemented true ;
+    rg:rating 4.4e+00 .
+
+rg:Usuario a owl:Class .
+
+rg:ContenidoRiesgo a owl:Class .
+
+rg:ControlRecomendado a owl:Class .
+

@@ -1,0 +1,14 @@
+PREFIX rg: <http://riskguard.org/ontology#>
+SELECT ?riskCode ?riskName ?category ?riskLevel ?riskScore
+       (COUNT(DISTINCT ?control) AS ?controls)
+       (COUNT(DISTINCT ?incident) AS ?incidents)
+WHERE {
+  ?risk a rg:Risk ; rg:code ?riskCode ; rg:name ?riskName .
+  OPTIONAL { ?risk rg:category ?category }
+  OPTIONAL { ?risk rg:riskLevel ?riskLevel }
+  OPTIONAL { ?risk rg:riskScore ?riskScore }
+  OPTIONAL { ?risk rg:hasControl ?control }
+  OPTIONAL { ?risk rg:hasIncident ?incident }
+}
+GROUP BY ?riskCode ?riskName ?category ?riskLevel ?riskScore
+ORDER BY DESC(?riskScore) ?riskCode

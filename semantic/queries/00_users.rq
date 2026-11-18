@@ -1,0 +1,7 @@
+PREFIX rg: <http://riskguard.org/ontology#>
+SELECT ?userCode ?name ?role
+WHERE {
+  ?user a rg:User ; rg:code ?userCode ; rg:name ?name .
+  OPTIONAL { ?user rg:role ?role }
+}
+ORDER BY ?userCode

@@ -1,0 +1,132 @@
+digraph { 
+ node [ fontname="DejaVu Sans" ] ; 
+	node0 -> node1 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:subClassOf</font> > ] ;
+	node2 -> node3 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node6 -> node7 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:range</font> > ] ;
+	node8 -> node9 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node10 -> node11 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node12 -> node3 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node7 -> node9 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node6 -> node1 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:domain</font> > ] ;
+	node14 -> node9 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node0 -> node9 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node13 -> node1 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:subClassOf</font> > ] ;
+	node16 -> node3 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node17 -> node18 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:range</font> > ] ;
+	node19 -> node20 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:range</font> > ] ;
+	node15 -> node14 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:subClassOf</font> > ] ;
+	node12 -> node8 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:domain</font> > ] ;
+	node21 -> node20 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:range</font> > ] ;
+	node5 -> node9 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node22 -> node20 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:range</font> > ] ;
+	node4 -> node23 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node21 -> node8 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:domain</font> > ] ;
+	node24 -> node8 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:subClassOf</font> > ] ;
+	node6 -> node3 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node16 -> node1 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:range</font> > ] ;
+	node25 -> node14 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:domain</font> > ] ;
+	node17 -> node3 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node26 -> node18 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:domain</font> > ] ;
+	node19 -> node11 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node15 -> node9 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node13 -> node9 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node27 -> node14 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:domain</font> > ] ;
+	node25 -> node20 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:range</font> > ] ;
+	node28 -> node11 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node22 -> node11 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node29 -> node1 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:range</font> > ] ;
+	node30 -> node31 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:range</font> > ] ;
+	node28 -> node1 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:domain</font> > ] ;
+	node5 -> node1 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:subClassOf</font> > ] ;
+	node22 -> node1 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:domain</font> > ] ;
+	node18 -> node9 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node2 -> node8 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:domain</font> > ] ;
+	node17 -> node8 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:domain</font> > ] ;
+	node10 -> node18 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:domain</font> > ] ;
+	node28 -> node20 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:range</font> > ] ;
+	node24 -> node9 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node19 -> node8 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:domain</font> > ] ;
+	node30 -> node11 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node25 -> node11 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node2 -> node7 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:range</font> > ] ;
+	node30 -> node1 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:domain</font> > ] ;
+	node27 -> node11 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node16 -> node14 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:domain</font> > ] ;
+	node10 -> node32 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:range</font> > ] ;
+	node26 -> node11 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node1 -> node9 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node27 -> node33 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:range</font> > ] ;
+	node29 -> node18 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:domain</font> > ] ;
+	node29 -> node3 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node12 -> node14 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:range</font> > ] ;
+	node21 -> node11 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdf:type</font> > ] ;
+	node26 -> node33 [ color=BLACK, label=< <font point-size='10' color='#336633'>rdfs:range</font> > ] ;
+# http://recmind.org/ontology#Book node0
+node0 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>Libro</B></td></tr><tr><td href='http://recmind.org/ontology#Book' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#Book</font></td></tr></table> > ] 
+# http://recmind.org/ontology#Content node1
+node1 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>Contenido</B></td></tr><tr><td href='http://recmind.org/ontology#Content' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#Content</font></td></tr></table> > ] 
+# http://recmind.org/ontology#hasInterestInGenre node2
+node2 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>hasInterestInGenre</B></td></tr><tr><td href='http://recmind.org/ontology#hasInterestInGenre' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#hasInterestInGenre</font></td></tr></table> > ] 
+# http://www.w3.org/2002/07/owl#ObjectProperty node3
+node3 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>ObjectProperty</B></td></tr><tr><td href='http://www.w3.org/2002/07/owl#ObjectProperty' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://www.w3.org/2002/07/owl#ObjectProperty</font></td></tr></table> > ] 
+# http://recmind.org/ontology node4
+node4 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>RecMind Recommendation System Ontology</B></td></tr><tr><td href='http://recmind.org/ontology' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology</font></td></tr><tr><td align='left'>owl:versionInfo</td><td align='left'>&quot;1.0.0&quot;</td></tr><tr><td align='left'>rdfs:comment</td><td align='left'>&quot;Ontologia OWL-DL para el modelado semantico de usuarios, contenidos, calificaciones e inferencia de recomendaciones.&quot;</td></tr></table> > ] 
+# http://recmind.org/ontology#Movie node5
+node5 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>Pelicula</B></td></tr><tr><td href='http://recmind.org/ontology#Movie' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#Movie</font></td></tr></table> > ] 
+# http://recmind.org/ontology#hasGenre node6
+node6 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>hasGenre</B></td></tr><tr><td href='http://recmind.org/ontology#hasGenre' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#hasGenre</font></td></tr></table> > ] 
+# http://recmind.org/ontology#Genre node7
+node7 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>Genero</B></td></tr><tr><td href='http://recmind.org/ontology#Genre' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#Genre</font></td></tr></table> > ] 
+# http://recmind.org/ontology#User node8
+node8 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>Usuario</B></td></tr><tr><td href='http://recmind.org/ontology#User' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#User</font></td></tr></table> > ] 
+# http://www.w3.org/2002/07/owl#Class node9
+node9 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>Class</B></td></tr><tr><td href='http://www.w3.org/2002/07/owl#Class' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://www.w3.org/2002/07/owl#Class</font></td></tr></table> > ] 
+# http://recmind.org/ontology#ratingTimestamp node10
+node10 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>ratingTimestamp</B></td></tr><tr><td href='http://recmind.org/ontology#ratingTimestamp' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#ratingTimestamp</font></td></tr></table> > ] 
+# http://www.w3.org/2002/07/owl#DatatypeProperty node11
+node11 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>DatatypeProperty</B></td></tr><tr><td href='http://www.w3.org/2002/07/owl#DatatypeProperty' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://www.w3.org/2002/07/owl#DatatypeProperty</font></td></tr></table> > ] 
+# http://recmind.org/ontology#hasRecommendation node12
+node12 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>hasRecommendation</B></td></tr><tr><td href='http://recmind.org/ontology#hasRecommendation' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#hasRecommendation</font></td></tr></table> > ] 
+# http://recmind.org/ontology#Article node13
+node13 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>Articulo</B></td></tr><tr><td href='http://recmind.org/ontology#Article' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#Article</font></td></tr></table> > ] 
+# http://recmind.org/ontology#Recommendation node14
+node14 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>Recomendacion</B></td></tr><tr><td href='http://recmind.org/ontology#Recommendation' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#Recommendation</font></td></tr></table> > ] 
+# http://recmind.org/ontology#HighPriorityRecommendation node15
+node15 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>Recomendacion de Alta Prioridad</B></td></tr><tr><td href='http://recmind.org/ontology#HighPriorityRecommendation' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#HighPriorityRecommendation</font></td></tr></table> > ] 
+# http://recmind.org/ontology#recommendsContent node16
+node16 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>recommendsContent</B></td></tr><tr><td href='http://recmind.org/ontology#recommendsContent' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#recommendsContent</font></td></tr></table> > ] 
+# http://recmind.org/ontology#hasRated node17
+node17 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>hasRated</B></td></tr><tr><td href='http://recmind.org/ontology#hasRated' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#hasRated</font></td></tr></table> > ] 
+# http://recmind.org/ontology#Rating node18
+node18 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>Calificacion</B></td></tr><tr><td href='http://recmind.org/ontology#Rating' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#Rating</font></td></tr></table> > ] 
+# http://recmind.org/ontology#userId node19
+node19 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>userId</B></td></tr><tr><td href='http://recmind.org/ontology#userId' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#userId</font></td></tr></table> > ] 
+# http://www.w3.org/2001/XMLSchema#string node20
+node20 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>string</B></td></tr><tr><td href='http://www.w3.org/2001/XMLSchema#string' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://www.w3.org/2001/XMLSchema#string</font></td></tr></table> > ] 
+# http://recmind.org/ontology#userName node21
+node21 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>userName</B></td></tr><tr><td href='http://recmind.org/ontology#userName' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#userName</font></td></tr></table> > ] 
+# http://recmind.org/ontology#contentId node22
+node22 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>contentId</B></td></tr><tr><td href='http://recmind.org/ontology#contentId' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#contentId</font></td></tr></table> > ] 
+# http://www.w3.org/2002/07/owl#Ontology node23
+node23 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>Ontology</B></td></tr><tr><td href='http://www.w3.org/2002/07/owl#Ontology' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://www.w3.org/2002/07/owl#Ontology</font></td></tr></table> > ] 
+# http://recmind.org/ontology#ActiveUser node24
+node24 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>Usuario Activo</B></td></tr><tr><td href='http://recmind.org/ontology#ActiveUser' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#ActiveUser</font></td></tr></table> > ] 
+# http://recmind.org/ontology#recommendationReason node25
+node25 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>recommendationReason</B></td></tr><tr><td href='http://recmind.org/ontology#recommendationReason' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#recommendationReason</font></td></tr></table> > ] 
+# http://recmind.org/ontology#ratingValue node26
+node26 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>ratingValue</B></td></tr><tr><td href='http://recmind.org/ontology#ratingValue' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#ratingValue</font></td></tr></table> > ] 
+# http://recmind.org/ontology#matchScore node27
+node27 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>matchScore</B></td></tr><tr><td href='http://recmind.org/ontology#matchScore' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#matchScore</font></td></tr></table> > ] 
+# http://recmind.org/ontology#title node28
+node28 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>title</B></td></tr><tr><td href='http://recmind.org/ontology#title' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#title</font></td></tr></table> > ] 
+# http://recmind.org/ontology#ratingForContent node29
+node29 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>ratingForContent</B></td></tr><tr><td href='http://recmind.org/ontology#ratingForContent' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#ratingForContent</font></td></tr></table> > ] 
+# http://recmind.org/ontology#releaseYear node30
+node30 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>releaseYear</B></td></tr><tr><td href='http://recmind.org/ontology#releaseYear' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://recmind.org/ontology#releaseYear</font></td></tr></table> > ] 
+# http://www.w3.org/2001/XMLSchema#integer node31
+node31 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>integer</B></td></tr><tr><td href='http://www.w3.org/2001/XMLSchema#integer' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://www.w3.org/2001/XMLSchema#integer</font></td></tr></table> > ] 
+# http://www.w3.org/2001/XMLSchema#dateTime node32
+node32 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>dateTime</B></td></tr><tr><td href='http://www.w3.org/2001/XMLSchema#dateTime' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://www.w3.org/2001/XMLSchema#dateTime</font></td></tr></table> > ] 
+# http://www.w3.org/2001/XMLSchema#float node33
+node33 [ shape=none, color=black label=< <table color='#666666' cellborder='0' cellspacing='0' border='1'><tr><td colspan='2' bgcolor='grey'><B>float</B></td></tr><tr><td href='http://www.w3.org/2001/XMLSchema#float' bgcolor='#eeeeee' colspan='2'><font point-size='10' color='#6666ff'>http://www.w3.org/2001/XMLSchema#float</font></td></tr></table> > ] 
+}

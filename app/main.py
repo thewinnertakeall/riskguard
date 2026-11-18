@@ -629,6 +629,7 @@ def assign_incident(
 # ============================================================
 
 from agents.coordinator_agent import CoordinatorAgent
+from infrastructure.container.container import ApplicationContainer
 
 
 # ============================================================
@@ -638,7 +639,9 @@ from agents.coordinator_agent import CoordinatorAgent
 @app.get("/api/agents/analyze/{risk_code}")
 def analyze_risk_with_agents(risk_code: str):
 
-    coordinator = CoordinatorAgent()
+    coordinator = CoordinatorAgent(
+        semantic_repository=ApplicationContainer.semantic_repository()
+    )
 
     result = coordinator.analyze(
         risk_code
@@ -654,7 +657,9 @@ def analyze_risk_with_agents(risk_code: str):
 @app.get("/api/agents/recommend/{risk_code}")
 def recommend_risk(risk_code: str):
 
-    coordinator = CoordinatorAgent()
+    coordinator = CoordinatorAgent(
+        semantic_repository=ApplicationContainer.semantic_repository()
+    )
 
     result = coordinator.analyze(
         risk_code
@@ -685,13 +690,14 @@ def synchronize_semantic_knowledge_graph():
     """
     Synchronize SQL database with the RDF knowledge graph.
     """
-
-    synchronize_knowledge_graph()
+    result = synchronize_knowledge_graph()
 
     return {
-        "success": True,
+        "success": result["success"],
         "message": "Knowledge graph synchronized successfully",
-        "rdf_file": "data/riskguard.ttl"
+        "rdf_file": result["rdf_file"],
+        "triples": result["triples"],
+        "format": result["format"],
     }
 
 
@@ -700,31 +706,100 @@ def semantic_status():
     """
     Return the current semantic knowledge graph status.
     """
+    from semantic.storage import RDFStorage
 
-    from pathlib import Path
-    from rdflib import Graph
+    return RDFStorage().status()
 
-    rdf_file = Path("data/riskguard.ttl")
 
-    if not rdf_file.exists():
-        return {
-            "success": False,
-            "status": "missing",
-            "rdf_file": str(rdf_file),
-            "triples": 0
-        }
+@app.get("/api/semantic/history")
+def semantic_history(limit: int = 20):
+    """
+    Return the most recent RDF storage audit entries.
+    """
+    from semantic.storage import RDFStorage
 
-    graph = Graph()
-    graph.parse(
-        str(rdf_file),
-        format="turtle"
-    )
+    limit = max(1, min(limit, 200))
+    return {"entries": RDFStorage().history(limit=limit)}
 
+
+@app.get("/api/semantic/integrity")
+def semantic_integrity():
+    """
+    Verify the RDF file against the audit log (SHA-256 hash chain).
+    """
+    from semantic.storage import RDFStorage
+
+    return RDFStorage().verify_integrity()
+
+
+def _recommendation_service():
+    from fastapi import HTTPException
+    from semantic.recommendation import RecommendationService
+
+    try:
+        service = RecommendationService()
+        service.users_storage.load()
+        return service
+    except FileNotFoundError:
+        raise HTTPException(
+            status_code=503, detail="User dataset not populated"
+        )
+
+
+@app.get("/api/semantic/users")
+def semantic_users():
+    """List RDF user profiles."""
+    return {"users": _recommendation_service().list_users()}
+
+
+@app.get("/api/semantic/users/{user_code}")
+def semantic_user_profile(user_code: str):
+    """Return one user profile stored in RDF."""
+    from fastapi import HTTPException
+
+    try:
+        profile = _recommendation_service().get_profile(user_code)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    if profile is None:
+        raise HTTPException(status_code=404, detail="User not found")
+    return profile
+
+
+@app.get("/api/semantic/recommendations/{user_code}")
+def semantic_recommendations(user_code: str, limit: int = 10):
+    """Recommend risk content for a user (SPARQL over RDF)."""
+    from fastapi import HTTPException
+
+    service = _recommendation_service()
+    try:
+        if service.get_profile(user_code) is None:
+            raise HTTPException(status_code=404, detail="User not found")
+        items = service.recommend(user_code, limit)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    return {"user": user_code, "count": len(items), "recommendations": items}
+
+
+@app.get("/api/semantic/overview")
+def semantic_overview():
+    """Datasets, counts and SPARQL queries behind the recommendation."""
+    from semantic.recommendation import QUERIES_DIR
+
+    service = _recommendation_service()
     return {
-        "success": True,
-        "status": "available",
-        "rdf_file": str(rdf_file),
-        "triples": len(graph)
+        "datasets": [
+            {"name": "Content", "file": "data/riskguard.ttl",
+             "triples": len(service.content_storage.load())},
+            {"name": "Users", "file": "data/riskguard_users.ttl",
+             "triples": len(service.users_storage.load())},
+        ],
+        "users": len(service.list_users()),
+        "risks": len(service.catalog()),
+        "queries": [
+            {"file": p.name, "sparql": p.read_text(encoding="utf-8")}
+            for p in sorted(QUERIES_DIR.glob("*.rq"))
+        ],
     }
 
 
@@ -733,8 +808,14 @@ app.include_router(risk_v2_router)
 app.include_router(risk_iso_router)
 app.include_router(evidence_router)
 app.include_router(rf07_router)
+from app.user_profile_router import router as user_profile_router
+app.include_router(user_profile_router)
 
 
 
 # Dataset Catalog - Clean Architecture
 app.include_router(dataset_catalog_router)
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}

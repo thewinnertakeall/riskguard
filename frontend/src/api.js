@@ -251,3 +251,21 @@ export async function deleteDataset(id) {
     method: "DELETE"
   });
 }
+
+export function getSemanticOverview() {
+  return request("/api/semantic/overview");
+}
+
+export function getSemanticUsers() {
+  return request("/api/semantic/users");
+}
+
+export function getUserProfile(userCode) {
+  return request(`/api/semantic/users/${encodeURIComponent(userCode)}`);
+}
+
+export function getRecommendations(userCode, limit = 5) {
+  return request(
+    `/api/semantic/recommendations/${encodeURIComponent(userCode)}?limit=${limit}`
+  );
+}

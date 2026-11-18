@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  riskguard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: riskguard_app
+    ports:
+      - "8080:80"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+      - RDF_FILE_PATH=/app/data/riskguard.ttl
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

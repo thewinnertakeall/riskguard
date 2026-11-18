@@ -1,0 +1,28 @@
+Verificación RDF — 2026-11-04 18:49:36
+
+[PASS] Una sola clase RDFStorage
+       semantic/storage/rdf_storage.py
+[PASS] El archivo RDF carga y tiene datos
+       152 triples, 18 sujetos
+[PASS] Consulta SPARQL sobre el almacenamiento
+       18 entidades tipadas
+[PASS] Integridad: archivo = último guardado registrado
+       7 entradas; último guardado 2026-11-04T23:42:05.893758+00:00 (etl_sql_to_rdf); sha256 3e762e8ef6707eeb…
+[PASS] Detección de manipulación (sandbox)
+       detecta edición del .ttl y alteración de la bitácora
+[PASS] Backups rotativos y restauración (sandbox)
+       rotación a 2 backups y restauración correcta
+[PASS] Endpoints de la API
+       status, history (5) e integrity responden
+[PASS] Documentación
+       docs/RDF_STORAGE.md
+[PASS] Dataset RDF de usuarios (integridad)
+       5 usuarios; integridad ok (1 entradas)
+[PASS] Recomendaciones SPARQL
+       USR-001: 5 recomendaciones, primera RISK-001
+[PASS] Triplestore Jena TDB2
+       data/tdb2 presente
+[PASS] Tests de tests/semantic
+       16 passed in 1.86s
+
+Resultado: 12/12 comprobaciones superadas

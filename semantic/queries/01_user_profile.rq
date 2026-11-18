@@ -1,0 +1,12 @@
+PREFIX rg: <http://riskguard.org/ontology#>
+SELECT ?userCode ?name ?role ?areaName ?processName
+       (GROUP_CONCAT(DISTINCT ?interest; separator=", ") AS ?interests)
+WHERE {
+  VALUES ?userCode { "__USER_CODE__" }
+  ?user a rg:User ; rg:code ?userCode ; rg:name ?name .
+  OPTIONAL { ?user rg:role ?role }
+  OPTIONAL { ?user rg:worksInArea ?area . ?area rg:name ?areaName }
+  OPTIONAL { ?user rg:responsibleFor ?process . ?process rg:name ?processName }
+  OPTIONAL { ?user rg:interestedInCategory ?interest }
+}
+GROUP BY ?userCode ?name ?role ?areaName ?processName

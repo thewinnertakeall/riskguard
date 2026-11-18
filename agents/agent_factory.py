@@ -2,6 +2,7 @@ from agents.risk_analysis_agent import RiskAnalysisAgent
 from agents.control_analysis_agent import ControlAnalysisAgent
 from agents.incident_analysis_agent import IncidentAnalysisAgent
 from agents.recommendation_agent import RecommendationAgent
+from agents.user_profile_agent import UserProfileAgent
 
 
 class AgentFactory:
@@ -17,10 +18,11 @@ class AgentFactory:
         "control": ControlAnalysisAgent,
         "incident": IncidentAnalysisAgent,
         "recommendation": RecommendationAgent,
+        "user_profile": UserProfileAgent,
     }
 
     @classmethod
-    def create(cls, agent_type: str):
+    def create(cls, agent_type: str, **dependencies):
         """
         Create an agent according to its registered type.
         """
@@ -32,7 +34,7 @@ class AgentFactory:
 
         agent_class = cls._agents[agent_type]
 
-        return agent_class()
+        return agent_class(**dependencies)
 
     @classmethod
     def supported_agents(cls):

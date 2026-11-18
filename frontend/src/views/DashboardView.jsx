@@ -1,3 +1,4 @@
+import RecommendationPanel from "../components/common/RecommendationPanel";
 import StatCard from "../components/common/StatCard";
 import RiskBadge from "../components/common/RiskBadge";
 import Metric from "../components/common/Metric";
@@ -436,6 +437,8 @@ export default function DashboardView({
         />
 
         <SystemStatusPanel semantic={semantic} />
+
+      <RecommendationPanel />
 
       </section>
 

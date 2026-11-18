@@ -18,3 +18,13 @@ class ApplicationContainer:
         return RiskService(
             repository=self.risk_repository()
         )
+
+
+    @staticmethod
+    def semantic_repository():
+        """Build the RDF semantic repository adapter."""
+        from infrastructure.semantic.rdf_semantic_repository import (
+            RDFSemanticRepository,
+        )
+
+        return RDFSemanticRepository()

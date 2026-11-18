@@ -36,9 +36,18 @@ class CoordinatorAgent:
     The coordinator does not modify SQLite or RDF.
     """
 
-    def __init__(self):
+    def __init__(self, semantic_repository=None):
 
         self.agent_name = "CoordinatorAgent"
+
+        if semantic_repository is None:
+            from infrastructure.semantic.rdf_semantic_repository import (
+                RDFSemanticRepository,
+            )
+
+            semantic_repository = RDFSemanticRepository()
+
+        self.semantic_repository = semantic_repository
 
     def analyze(self, risk_code):
 
@@ -46,7 +55,10 @@ class CoordinatorAgent:
         # STEP 1 - RISK ANALYSIS
         # ====================================================
 
-        risk_agent = AgentFactory.create("risk")
+        risk_agent = AgentFactory.create(
+            "risk",
+            semantic_repository=self.semantic_repository
+        )
 
         risk_analysis = risk_agent.analyze(
             risk_code

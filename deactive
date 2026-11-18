@@ -1,0 +1,68 @@
+[1mdiff --git a/infrastructure/semantic/rdf_semantic_repository.py b/infrastructure/semantic/rdf_semantic_repository.py[m
+[1mindex 924eab0..b99ac15 100644[m
+[1m--- a/infrastructure/semantic/rdf_semantic_repository.py[m
+[1m+++ b/infrastructure/semantic/rdf_semantic_repository.py[m
+[36m@@ -1,6 +1,8 @@[m
+ from pathlib import Path[m
+ [m
+[31m-from rdflib import Graph[m
+[32m+[m[32mfrom rdflib import Graph, Literal[m
+[32m+[m
+[32m+[m[32mfrom semantic.storage import RDFStorage[m
+ [m
+ from domain.interfaces.semantic_repository import ([m
+     SemanticRepository[m
+[36m@@ -44,7 +46,10 @@[m [mclass RDFSemanticRepository(SemanticRepository):[m
+             ontology_file or ONTOLOGY_FILE[m
+         )[m
+ [m
+[32m+[m[32m        self.storage = RDFStorage(self.rdf_file)[m
+[32m+[m
+     def _load_graph(self):[m
+[32m+[m[32m        """Load ontology and persistent RDF data."""[m
+         graph = Graph()[m
+ [m
+         if self.ontology_file.exists():[m
+[36m@@ -54,10 +59,7 @@[m [mclass RDFSemanticRepository(SemanticRepository):[m
+             )[m
+ [m
+         if self.rdf_file.exists():[m
+[31m-            graph.parse([m
+[31m-                str(self.rdf_file),[m
+[31m-                format="turtle"[m
+[31m-            )[m
+[32m+[m[32m            graph += self.storage.load()[m
+ [m
+         return graph[m
+ [m
+[36m@@ -97,7 +99,7 @@[m [mclass RDFSemanticRepository(SemanticRepository):[m
+         results = list([m
+             graph.query([m
+                 query,[m
+[31m-                initBindings={"target": code}[m
+[32m+[m[32m                initBindings={"target": Literal(code)}[m
+             )[m
+         )[m
+ [m
+[36m@@ -362,17 +364,10 @@[m [mclass RDFSemanticRepository(SemanticRepository):[m
+         }[m
+ [m
+     def get_graph_status(self):[m
+[31m-        if not self.rdf_file.exists():[m
+[31m-            return {[m
+[31m-                "status": "missing",[m
+[31m-                "triples": 0,[m
+[31m-                "file": str(self.rdf_file),[m
+[31m-            }[m
+[31m-[m
+[31m-        graph = self._load_graph()[m
+[32m+[m[32m        status = self.storage.status()[m
+ [m
+         return {[m
+[31m-            "status": "available",[m
+[31m-            "triples": len(graph),[m
+[31m-            "file": str(self.rdf_file),[m
+[32m+[m[32m            "status": status["status"],[m
+[32m+[m[32m            "triples": status["triples"],[m
+[32m+[m[32m            "file": status["rdf_file"],[m
+         }[m
