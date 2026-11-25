@@ -88,7 +88,7 @@ export default function RecommendationPanel() {
             {overview?.users ?? "—"} sample users · {overview?.risks ?? "—"} risks
           </div>
           <div style={{ fontSize: "0.8rem", opacity: 0.8 }}>
-            Loaded into Apache Jena TDB2
+            Stored with RDFLib · Turtle (SHA-256 verificado)
           </div>
         </div>
 
