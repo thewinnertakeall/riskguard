@@ -1,10 +1,9 @@
+import RecommendationPanel from "../components/common/RecommendationPanel";
 import StatCard from "../components/common/StatCard";
 import RiskBadge from "../components/common/RiskBadge";
 import Metric from "../components/common/Metric";
 import RiskTable from "../components/risk/RiskTable";
 import AgentResults from "../components/agents/AgentResults";
-import KnowledgeCard from "../components/knowledge/KnowledgeCard";
-import SystemStatusPanel from "../components/common/SystemStatusPanel";
 
 function getRiskLevel(score) {
   if (score <= 4) return "low";
@@ -428,51 +427,8 @@ export default function DashboardView({
 
       </section>
 
-      <section className="bottom-grid">
+      <RecommendationPanel />
 
-        <KnowledgeCard
-          semantic={semantic}
-          syncLoading={syncLoading}
-          handleSemanticSync={handleSemanticSync}
-        />
-
-        <SystemStatusPanel semantic={semantic} />
-
-
-      </section>
-
-      <section className="architecture-dashboard-panel">
-
-        <div className="architecture-dashboard-title">
-          Intelligent Semantic Architecture
-        </div>
-
-        <div className="architecture-dashboard-flow">
-
-          <span>SQL</span>
-          <b>→</b>
-
-          <span>RDF</span>
-          <b>→</b>
-
-          <span>OWL</span>
-          <b>→</b>
-
-          <span>SPARQL</span>
-          <b>→</b>
-
-          <span>Reasoning</span>
-          <b>→</b>
-
-          <span>Multi-Agent</span>
-
-        </div>
-
-        <div className="architecture-dashboard-subtitle">
-          Occupational Risk Management · Semantic Knowledge · Decision Intelligence
-        </div>
-
-      </section>
 
     </div>
   );

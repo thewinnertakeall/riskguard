@@ -1,5 +1,6 @@
 import { useState } from "react";
 import KnowledgeView from "./KnowledgeView";
+import SystemStatusPanel from "../components/common/SystemStatusPanel";
 import RecommendationPanel from "../components/common/RecommendationPanel";
 
 const TABS = [
@@ -34,11 +35,14 @@ export default function KnowledgeGraphView({
       </div>
 
       {tab === "summary" && (
+      <>
         <KnowledgeView
           semantic={semantic}
           syncLoading={syncLoading}
           handleSemanticSync={handleSemanticSync}
         />
+        <SystemStatusPanel semantic={semantic} />
+      </>
       )}
 
       {tab === "profile" && <RecommendationPanel />}
