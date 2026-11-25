@@ -63,3 +63,16 @@ def test_invalid_source():
 def test_negative_record_count():
     with pytest.raises(ValueError):
         DatasetMetrics(-1)
+
+
+def test_rdf_and_sqlite_sources():
+    from app.dataset_catalog.domain.entities.dataset_source import (
+        RdfDatasetSource, SqliteDatasetSource,
+    )
+    assert build_dataset_source("rdf", "data/riskguard.ttl").source_type == "rdf"
+    assert build_dataset_source("sqlite", "data/riskguard.db").source_type == "sqlite"
+    assert isinstance(build_dataset_source("rdf", "a.owl"), RdfDatasetSource)
+    assert isinstance(build_dataset_source("sqlite", "a.db"), SqliteDatasetSource)
+    import pytest
+    with pytest.raises(ValueError):
+        build_dataset_source("rdf", "datos.csv")

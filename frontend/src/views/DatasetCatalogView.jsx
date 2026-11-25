@@ -254,6 +254,8 @@ function DatasetCatalogView() {
                   <option value="csv">CSV</option>
                   <option value="json">JSON</option>
                   <option value="api">API</option>
+                  <option value="rdf">RDF (Turtle/OWL)</option>
+                  <option value="sqlite">SQLite</option>
                 </select>
               </label>
 

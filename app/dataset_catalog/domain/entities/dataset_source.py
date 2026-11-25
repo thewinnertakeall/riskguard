@@ -56,6 +56,26 @@ class ApiDatasetSource(DatasetSource):
         )
 
 
+class RdfDatasetSource(DatasetSource):
+
+    @property
+    def source_type(self) -> str:
+        return "rdf"
+
+    def validate(self) -> bool:
+        return self.location.lower().endswith((".ttl", ".owl", ".rdf", ".nt"))
+
+
+class SqliteDatasetSource(DatasetSource):
+
+    @property
+    def source_type(self) -> str:
+        return "sqlite"
+
+    def validate(self) -> bool:
+        return self.location.lower().endswith((".db", ".sqlite", ".sqlite3"))
+
+
 def build_dataset_source(source_type: str, location: str) -> DatasetSource:
     """
     Factory sencilla para construir una implementación concreta.
@@ -67,6 +87,8 @@ def build_dataset_source(source_type: str, location: str) -> DatasetSource:
         "csv": CsvDatasetSource,
         "json": JsonDatasetSource,
         "api": ApiDatasetSource,
+        "rdf": RdfDatasetSource,
+        "sqlite": SqliteDatasetSource,
     }
 
     source_class = implementations.get(source_type)
