@@ -130,6 +130,18 @@
     rg:riskScore 15 ;
     rg:status "Active" .
 
+<http://riskguard.org/ontology#risk/T-TEC-004> a rg:Risk ;
+    rg:category "Technological" ;
+    rg:code "T-TEC-004" ;
+    rg:description "Compromiso de llaves API y cuentas administrativas por falta de MFA." ;
+    rg:hasIncident <http://riskguard.org/ontology#incident/INC-004> ;
+    rg:impact 5 ;
+    rg:name "Exposicion de credenciales privilegiadas en nube" ;
+    rg:probability 4 ;
+    rg:riskLevel "Critical" ;
+    rg:riskScore 20 ;
+    rg:status "Active" .
+
 <http://riskguard.org/ontology#area/AREA-IND> a rg:Area ;
     rg:code "AREA-IND" ;
     rg:description "Area where industrial maintenance activities are performed." ;
@@ -160,6 +172,15 @@
     rg:severity "High" ;
     rg:status "Open" ;
     rg:title "Electrical shock during maintenance" .
+
+<http://riskguard.org/ontology#incident/INC-004> a rg:Incident ;
+    rg:code "INC-004" ;
+    rg:description "Inicio de sesion desde IP externa no autorizada con token de servicio." ;
+    rg:incidentDate "2026-11-18"^^xsd:date ;
+    rg:incidentType "Security Breach" ;
+    rg:severity "High" ;
+    rg:status "Open" ;
+    rg:title "Acceso anomalo en consola administrativa" .
 
 <http://riskguard.org/ontology#process/PROC-MAINT> a rg:Process ;
     rg:code "PROC-MAINT" ;

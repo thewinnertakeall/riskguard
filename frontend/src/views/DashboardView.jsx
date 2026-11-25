@@ -111,7 +111,7 @@ function RiskMatrix({ risks }) {
   );
 }
 
-function ResidualRiskPanel({ risks }) {
+function ResidualRiskPanel({ risks, selectedRisk, handleAnalyze }) {
   const sortedRisks = [...risks]
     .sort((a, b) => Number(b.risk_score || 0) - Number(a.risk_score || 0))
     .slice(0, 6);
@@ -149,7 +149,7 @@ function ResidualRiskPanel({ risks }) {
               </tr>
             ) : (
               sortedRisks.map((risk) => (
-                <tr key={risk.code}>
+                <tr key={risk.code} onClick={() => handleAnalyze && handleAnalyze(risk)} className={selectedRisk?.code === risk.code ? "selected-row" : ""} style={{ cursor: "pointer" }} title="Seleccionar y analizar riesgo">
                   <td>
                     <strong>{risk.code}</strong>
                     <span className="residual-risk-name">
@@ -311,7 +311,7 @@ export default function DashboardView({
 
       <section className="executive-main-grid">
         <RiskMatrix risks={safeRisks} />
-        <ResidualRiskPanel risks={safeRisks} />
+        <ResidualRiskPanel risks={safeRisks} selectedRisk={selectedRisk} handleAnalyze={handleAnalyze} />
       </section>
 
       <section className="content-grid">
