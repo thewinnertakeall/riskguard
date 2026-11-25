@@ -149,7 +149,7 @@ function ResidualRiskPanel({ risks, selectedRisk, handleAnalyze }) {
               </tr>
             ) : (
               sortedRisks.map((risk) => (
-                <tr key={risk.code} onClick={() => handleAnalyze && handleAnalyze(risk)} className={selectedRisk?.code === risk.code ? "selected-row" : ""} style={{ cursor: "pointer" }} title="Seleccionar y analizar riesgo">
+                <tr key={risk.code} onClick={() => handleAnalyze && handleAnalyze(risk)} className={selectedRisk?.code === risk.code ? "selected-row" : ""} style={{ cursor: "pointer" }} title="Seleccionar riesgo">
                   <td>
                     <strong>{risk.code}</strong>
                     <span className="residual-risk-name">
@@ -197,6 +197,7 @@ export default function DashboardView({
   analysisLoading,
   syncLoading,
   handleAnalyze,
+  handleSelectRisk,
   handleSemanticSync,
   isoCompliance
 }) {
@@ -311,7 +312,7 @@ export default function DashboardView({
 
       <section className="executive-main-grid">
         <RiskMatrix risks={safeRisks} />
-        <ResidualRiskPanel risks={safeRisks} selectedRisk={selectedRisk} handleAnalyze={handleAnalyze} />
+        <ResidualRiskPanel risks={safeRisks} selectedRisk={selectedRisk} handleAnalyze={handleSelectRisk} />
       </section>
 
       <section className="content-grid">
@@ -335,7 +336,7 @@ export default function DashboardView({
             risks={safeRisks}
             loading={loading}
             selectedRisk={selectedRisk}
-            handleAnalyze={handleAnalyze}
+            handleAnalyze={handleSelectRisk}
           />
 
         </div>

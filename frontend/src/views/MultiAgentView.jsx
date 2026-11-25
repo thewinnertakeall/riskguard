@@ -8,6 +8,7 @@ export default function MultiAgentView({
   setSelectedRisk,
   analysis,
   handleAnalyze,
+  handleSelectRisk,
   analysisLoading
 }) {
   const activeRisk = selectedRisk || (risks.length > 0 ? risks[0] : null);
@@ -15,7 +16,6 @@ export default function MultiAgentView({
   const onSelectRisk = (risk) => {
     if (!risk) return;
     setSelectedRisk(risk);
-    handleAnalyze(risk);
   };
 
   return (

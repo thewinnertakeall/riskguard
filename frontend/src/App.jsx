@@ -77,6 +77,10 @@ function App() {
     setError
   });
 
+  function handleSelectRisk(risk) {
+    setSelectedRisk(risk);
+  }
+
   async function handleAnalyze(risk) {
     try {
       setSelectedRisk(risk);
@@ -253,7 +257,7 @@ function App() {
             loading={loading}
             analysisLoading={analysisLoading}
             syncLoading={syncLoading}
-            handleAnalyze={handleAnalyze}
+            handleAnalyze={handleAnalyze} handleSelectRisk={handleSelectRisk}
             handleSemanticSync={handleSemanticSync}
             isoCompliance={isoComplianceFromHook}
           />
@@ -264,7 +268,7 @@ function App() {
     risks={risks || []}
     loading={loading}
     selectedRisk={selectedRisk}
-    handleAnalyze={handleAnalyze}
+    handleAnalyze={handleAnalyze} handleSelectRisk={handleSelectRisk}
     handleCreateRisk={handleCreateRisk}
     handleUpdateRisk={handleUpdateRisk}
     handleDeleteRisk={handleDeleteRisk}
@@ -330,7 +334,7 @@ function App() {
     selectedRisk={selectedRisk}
     setSelectedRisk={setSelectedRisk}
     analysis={analysis}
-    handleAnalyze={handleAnalyze}
+    handleAnalyze={handleAnalyze} handleSelectRisk={handleSelectRisk}
     analysisLoading={analysisLoading}
   />
 )}

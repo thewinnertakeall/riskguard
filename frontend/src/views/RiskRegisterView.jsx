@@ -22,6 +22,7 @@ export default function RiskRegisterView({
   loading = false,
   selectedRisk,
   handleAnalyze,
+  handleSelectRisk,
   handleCreateRisk,
   handleUpdateRisk,
   handleDeleteRisk,
@@ -265,7 +266,7 @@ export default function RiskRegisterView({
           risks={filteredRisks}
           loading={loading}
           selectedRisk={selectedRisk}
-          handleAnalyze={handleAnalyze}
+          handleAnalyze={handleSelectRisk}
           handleEdit={openEditForm}
           handleDelete={handleDelete}
         />
