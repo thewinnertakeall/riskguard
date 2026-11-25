@@ -269,3 +269,19 @@ export function getRecommendations(userCode, limit = 5) {
     `/api/semantic/recommendations/${encodeURIComponent(userCode)}?limit=${limit}`
   );
 }
+
+export function getUserForm(code) {
+  return request(`/api/semantic/users/${code}/form`);
+}
+
+export function createUser(data) {
+  return request("/api/semantic/users", { method: "POST", body: JSON.stringify(data) });
+}
+
+export function updateUser(code, data) {
+  return request(`/api/semantic/users/${code}`, { method: "PUT", body: JSON.stringify(data) });
+}
+
+export function deleteUser(code) {
+  return request(`/api/semantic/users/${code}`, { method: "DELETE" });
+}

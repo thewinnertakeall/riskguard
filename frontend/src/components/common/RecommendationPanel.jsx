@@ -5,6 +5,7 @@ import {
   getUserProfile,
   getRecommendations,
 } from "../../api";
+import UserAdminBar from "./UserAdminBar";
 
 const block = {
   border: "1px solid rgba(128,128,128,0.3)",
@@ -24,6 +25,7 @@ export default function RecommendationPanel() {
   const [profile, setProfile] = useState(null);
   const [items, setItems] = useState([]);
   const [error, setError] = useState(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -33,13 +35,13 @@ export default function RecommendationPanel() {
         const list = us?.users ?? [];
         setOverview(ov);
         setUsers(list);
-        if (list.length > 0) setSelected(list[0].userCode);
+        setSelected((prev) => (list.some((u) => u.userCode === prev) ? prev : (list[0]?.userCode ?? "")));
       })
       .catch(() => active && setError("RDF user dataset unavailable"));
     return () => {
       active = false;
     };
-  }, []);
+  }, [reloadKey]);
 
   useEffect(() => {
     if (!selected) return;
@@ -55,7 +57,12 @@ export default function RecommendationPanel() {
     return () => {
       active = false;
     };
-  }, [selected]);
+  }, [selected, reloadKey]);
+
+  const handleChanged = (code) => {
+    if (code) setSelected(code);
+    setReloadKey((k) => k + 1);
+  };
 
   return (
     <div className="panel">
@@ -67,6 +74,8 @@ export default function RecommendationPanel() {
       </div>
 
       {error && <p role="alert">{error}</p>}
+
+      <UserAdminBar users={users} selected={selected} onChanged={handleChanged} />
 
       <h3 style={{ marginTop: 18 }}>Recommendation by user profile</h3>
 
