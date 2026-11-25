@@ -781,6 +781,10 @@ def semantic_recommendations(user_code: str, limit: int = 10):
     return {"user": user_code, "count": len(items), "recommendations": items}
 
 
+from semantic.user_routes import router as semantic_users_router
+app.include_router(semantic_users_router)
+
+
 @app.get("/api/semantic/overview")
 def semantic_overview():
     """Datasets, counts and SPARQL queries behind the recommendation."""
