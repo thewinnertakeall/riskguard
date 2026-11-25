@@ -61,63 +61,12 @@ export default function RecommendationPanel() {
     <div className="panel">
       <div className="panel-header">
         <div>
-          <h2>RDF Data Storage</h2>
-          <p>User profiles, content and SPARQL recommendation</p>
+          <h2>Perfil y recomendación</h2>
+          <p>Recomendación de riesgos por perfil de usuario (SPARQL sobre RDF)</p>
         </div>
       </div>
 
       {error && <p role="alert">{error}</p>}
-
-      <div
-        style={{
-          display: "grid",
-          gap: 12,
-          gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-        }}
-      >
-        <div style={block}>
-          <h3>1. RDF datasets</h3>
-          {overview?.datasets?.map((d) => (
-            <div key={d.name} style={{ marginBottom: 6 }}>
-              <strong>{d.name}:</strong> {d.triples} triples
-              <br />
-              <code>{d.file}</code>
-            </div>
-          ))}
-          <div>
-            {overview?.users ?? "—"} sample users · {overview?.risks ?? "—"} risks
-          </div>
-          <div style={{ fontSize: "0.8rem", opacity: 0.8 }}>
-            Stored with RDFLib · Turtle (SHA-256 verificado)
-          </div>
-        </div>
-
-        <div style={block}>
-          <h3>2. RDF data model</h3>
-          <div>
-            <code>rg:User</code> → role, worksInArea, responsibleFor,
-            interestedInCategory, hasViewed
-          </div>
-          <div style={{ marginTop: 6 }}>
-            <code>rg:Content</code> ⊃ <code>rg:Risk</code>,{" "}
-            <code>rg:Control</code>, <code>rg:Incident</code>
-          </div>
-        </div>
-
-        <div style={block}>
-          <h3>3. SPARQL queries</h3>
-          {overview?.queries?.map((q) => (
-            <details key={q.file}>
-              <summary>
-                <code>{q.file}</code>
-              </summary>
-              <pre style={{ overflowX: "auto", fontSize: "0.75rem" }}>
-                {q.sparql}
-              </pre>
-            </details>
-          ))}
-        </div>
-      </div>
 
       <h3 style={{ marginTop: 18 }}>Recommendation by user profile</h3>
 
