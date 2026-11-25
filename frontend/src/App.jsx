@@ -5,7 +5,7 @@ import RiskRegisterView from "./views/RiskRegisterView";
 import IncidentsView from "./views/IncidentsView";
 import ControlsView from "./views/ControlsView";
 import ISO27001View from "./views/ISO27001View";
-import KnowledgeView from "./views/KnowledgeView";
+import KnowledgeView from "./views/KnowledgeGraphView";
 import MultiAgentView from "./views/MultiAgentView";
 import RF07AnalysisView from "./views/RF07AnalysisView";
 import DatasetCatalogView from "./views/DatasetCatalogView";
@@ -323,7 +323,7 @@ function App() {
         {activeSection === "knowledge" && (
           <KnowledgeView 
              semantic={semantic} 
-             onSync={handleSemanticSync} 
+             handleSemanticSync={handleSemanticSync} 
              syncLoading={syncLoading} 
           />
         )}

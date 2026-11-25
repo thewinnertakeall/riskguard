@@ -1824,3 +1824,10 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 tbody tr { transition: background 0.15s ease; }
 tbody tr:hover { background: rgba(59, 130, 246, 0.08); }
 tr.selected-row { background: rgba(59, 130, 246, 0.16); box-shadow: inset 3px 0 0 #3b82f6; }
+
+/* ===== Knowledge Graph: pestañas ===== */
+.kg-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.kg-tab { padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(148,163,184,.35);
+  background: transparent; color: inherit; }
+.kg-tab:hover { background: rgba(59,130,246,.10); }
+.kg-tab.active { background: #3b82f6; border-color: #3b82f6; color: #fff; }
