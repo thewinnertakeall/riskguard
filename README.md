@@ -21,3 +21,16 @@ SQLite (SQL) -> ETL Pipeline -> Grafo RDF/OWL -> Razonador OWL-DL -> SPARQL -> S
    `./venv/bin/python3 run_multiagent_cli.py RISK-001`
 2. **Iniciar Backend API:**
    `uvicorn app.main:app --reload --port 8000`
+
+## Sistema de recomendación semántico (Parcial Final)
+
+- Agentes: `agents/user_profile_agent.py` (aprende de likes/dislikes y los guarda en RDF) y
+  `agents/profile_recommendation_agent.py` (consulta SPARQL + afinidad por perfil).
+- Web semántica: `semantic/` (grafo, feedback RDF, razonamiento OWL, catálogo de 8 consultas SPARQL).
+- API: `/semantic/*` (ver `http://localhost:8000/docs`).
+- Pruebas y evidencias: `pytest -q tests/test_semantic_agents.py`, `python scripts/evaluate_recommendations.py`,
+  `python -m semantic.reasoning` -> `docs/evidencias/`.
+
+### Ejecutar
+    source venv/bin/activate && uvicorn app.main:app --reload
+    cd frontend && npm install && npm run dev

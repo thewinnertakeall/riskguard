@@ -66,7 +66,7 @@ class UserProfileAgent:
             "known_user": node is not None,
             "interests": _values(g, node, ("interest", "interes"), split=True) if node else [],
             "area": _values(g, node, ("area",)) if node else [],
-            "process": _values(g, node, ("process", "proceso")) if node else [],
+            "process": _values(g, node, ("process", "proceso", "responsible")) if node else [],
             "ratings": ratings,
             "likes": sum(1 for v in ratings.values() if v > 0),
             "dislikes": sum(1 for v in ratings.values() if v < 0),
