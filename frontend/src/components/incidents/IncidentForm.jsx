@@ -12,6 +12,7 @@ const EMPTY_FORM = {
 };
 
 export default function IncidentForm({
+  incidents = [],
   initialData = null,
   saving = false,
   onCreate,
@@ -23,9 +24,18 @@ export default function IncidentForm({
 
   const isEditing = Boolean(initialData?.id);
 
+  const nextIncidentCode = () => {
+    const nums = incidents
+      .map((i) => String(i.code || "").match(/(\d+)$/))
+      .filter(Boolean)
+      .map((m) => Number(m[1]));
+    const next = (nums.length ? Math.max(...nums) : 0) + 1;
+    return `INC-${String(next).padStart(3, "0")}`;
+  };
+
   useEffect(() => {
     if (!initialData) {
-      setForm(EMPTY_FORM);
+      setForm({ ...EMPTY_FORM, code: nextIncidentCode() });
       setFormError("");
       return;
     }
@@ -108,9 +118,15 @@ export default function IncidentForm({
   };
 
   return (
-    <div className="panel">
+    <div
+      id="incident-editor-panel"
+      className="panel"
+      style={isEditing ? { borderLeft: "4px solid #2563eb" } : undefined}
+    >
       <div className="panel-header">
-        {isEditing ? "Edit Incident" : "New Incident"}
+        {isEditing
+          ? `Editando Incidente (${initialData.code})`
+          : "+ Registrar Nuevo Incidente"}
       </div>
 
       <form onSubmit={handleSubmit}>
@@ -220,8 +236,8 @@ export default function IncidentForm({
             {saving
               ? "Saving..."
               : isEditing
-                ? "Update Incident"
-                : "Create Incident"}
+                ? "Guardar Cambios"
+                : "Guardar Incidente"}
           </button>
 
           {isEditing && (

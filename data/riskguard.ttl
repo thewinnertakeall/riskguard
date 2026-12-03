@@ -1,24 +1,20 @@
 @prefix rg: <http://riskguard.org/ontology#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<http://riskguard.org/ontology#incident/INC-002> a rg:Incident ;
-    rg:code "INC-002" ;
-    rg:description "Se detectó deterioro en el aislamiento durante inspección." ;
-    rg:incidentDate "2026-09-05"^^xsd:date ;
-    rg:incidentType "Electrical Failure" ;
-    rg:locatedIn <http://riskguard.org/ontology#location/LOC-PLANT-01> ;
-    rg:severity "High" ;
-    rg:status "Open" ;
-    rg:title "Fallo de aislamiento eléctrico" .
+<http://riskguard.org/ontology#area/AREA-001> a rg:Area ;
+    rg:code "AREA-001" ;
+    rg:description "Operación y mantenimiento preventivo de redes eléctricas." ;
+    rg:name "Mantenimiento Eléctrico e Instrumentación" .
 
-<http://riskguard.org/ontology#incident/INC-003> a rg:Incident ;
-    rg:code "INC-003" ;
-    rg:description "Estamos probando fallo CRUP POR FRONTEND" ;
-    rg:incidentDate "1997-11-01"^^xsd:date ;
-    rg:incidentType "Accidente fatal" ;
-    rg:severity "Low" ;
-    rg:status "In Progress" ;
-    rg:title "Fallo del CRUD" .
+<http://riskguard.org/ontology#location/LOC-001> a rg:Location ;
+    rg:code "LOC-001" ;
+    rg:description "Subestación eléctrica principal y tableros de media tensión." ;
+    rg:name "Planta Industrial Norte - Subestación" .
+
+<http://riskguard.org/ontology#process/PROC-001> a rg:Process ;
+    rg:code "PROC-001" ;
+    rg:description "Desenergización, bloqueo LOTO y pruebas en tableros." ;
+    rg:name "Maniobras en Media y Baja Tensión" .
 
 <http://riskguard.org/ontology#process/PROC-MAINT-TEST> a rg:Process ;
     rg:code "PROC-MAINT-TEST" ;
@@ -31,8 +27,10 @@
     rg:category "Technological" ;
     rg:code "RISK-001" ;
     rg:description "Acceso no autorizado, malware o explotación de vulnerabilidades que comprometan la confidencialidad, integridad o disponibilidad de los sistemas de información." ;
-    rg:hasCause <http://riskguard.org/ontology#cause/CAUSE-001> ;
-    rg:hasControl <http://riskguard.org/ontology#control/CTRL-001> ;
+    rg:hasCause <http://riskguard.org/ontology#cause/CAUSE-001>,
+        <http://riskguard.org/ontology#cause/CAUSE-002> ;
+    rg:hasControl <http://riskguard.org/ontology#control/CTRL-001>,
+        <http://riskguard.org/ontology#control/CTRL-002> ;
     rg:hasIncident <http://riskguard.org/ontology#incident/INC-001> ;
     rg:impact 5 ;
     rg:locatedIn <http://riskguard.org/ontology#location/LOC-PLANT-01> ;
@@ -40,6 +38,68 @@
     rg:probability 4 ;
     rg:riskLevel "Critical" ;
     rg:riskScore 20 ;
+    rg:status "Active" .
+
+<http://riskguard.org/ontology#risk/RISK-002> a rg:Risk ;
+    rg:belongsToArea <http://riskguard.org/ontology#area/AREA-003> ;
+    rg:belongsToProcess <http://riskguard.org/ontology#process/PROC-003> ;
+    rg:category "Mechanical / Heights" ;
+    rg:code "RISK-002" ;
+    rg:description "Trabajo sobre plataforma elevadora a más de 3.5 metros sin doble línea de vida." ;
+    rg:hasCause <http://riskguard.org/ontology#cause/CAUSE-003> ;
+    rg:hasControl <http://riskguard.org/ontology#control/CTRL-003> ;
+    rg:hasIncident <http://riskguard.org/ontology#incident/INC-002> ;
+    rg:impact 4 ;
+    rg:locatedIn <http://riskguard.org/ontology#location/LOC-003> ;
+    rg:name "Caída de distinto nivel en estantería" ;
+    rg:probability 4 ;
+    rg:riskLevel "Critical" ;
+    rg:riskScore 16 ;
+    rg:status "Active" .
+
+<http://riskguard.org/ontology#risk/RISK-003> a rg:Risk ;
+    rg:belongsToArea <http://riskguard.org/ontology#area/AREA-002> ;
+    rg:belongsToProcess <http://riskguard.org/ontology#process/PROC-002> ;
+    rg:category "Cybersecurity" ;
+    rg:code "RISK-003" ;
+    rg:description "Compromiso de credenciales privilegiadas en red industrial OT/IT." ;
+    rg:hasCause <http://riskguard.org/ontology#cause/CAUSE-004> ;
+    rg:hasControl <http://riskguard.org/ontology#control/CTRL-004> ;
+    rg:impact 4 ;
+    rg:locatedIn <http://riskguard.org/ontology#location/LOC-002> ;
+    rg:name "Acceso no autorizado a servidores SCADA" ;
+    rg:probability 3 ;
+    rg:riskLevel "High" ;
+    rg:riskScore 12 ;
+    rg:status "Active" .
+
+<http://riskguard.org/ontology#risk/RISK-004> a rg:Risk ;
+    rg:belongsToArea <http://riskguard.org/ontology#area/AREA-003> ;
+    rg:belongsToProcess <http://riskguard.org/ontology#process/PROC-003> ;
+    rg:category "Ergonomic" ;
+    rg:code "RISK-004" ;
+    rg:description "Manipulación manual repetitiva de cargas superiores a 25 kg." ;
+    rg:hasControl <http://riskguard.org/ontology#control/CTRL-005> ;
+    rg:impact 2 ;
+    rg:locatedIn <http://riskguard.org/ontology#location/LOC-003> ;
+    rg:name "Sobreesfuerzo ergonómico en picking" ;
+    rg:probability 3 ;
+    rg:riskLevel "Medium" ;
+    rg:riskScore 6 ;
+    rg:status "Active" .
+
+<http://riskguard.org/ontology#risk/RISK-005> a rg:Risk ;
+    rg:belongsToArea <http://riskguard.org/ontology#area/AREA-003> ;
+    rg:belongsToProcess <http://riskguard.org/ontology#process/PROC-003> ;
+    rg:category "Physical" ;
+    rg:code "RISK-005" ;
+    rg:description "Disminución puntual de luxes en corredor secundario de almacén." ;
+    rg:impact 2 ;
+    rg:locatedIn <http://riskguard.org/ontology#location/LOC-003> ;
+    rg:name "Falla menor de iluminación en pasillo B" ;
+    rg:probability 2 ;
+    rg:riskLevel "Low" ;
+    rg:riskScore 4 ;
     rg:status "Active" .
 
 <http://riskguard.org/ontology#risk/T-NAT-001> a rg:Risk ;
@@ -142,6 +202,11 @@
     rg:riskScore 20 ;
     rg:status "Active" .
 
+<http://riskguard.org/ontology#area/AREA-002> a rg:Area ;
+    rg:code "AREA-002" ;
+    rg:description "Administración de infraestructura, control de acceso y continuidad." ;
+    rg:name "Seguridad de la Información y TI" .
+
 <http://riskguard.org/ontology#area/AREA-IND> a rg:Area ;
     rg:code "AREA-IND" ;
     rg:description "Area where industrial maintenance activities are performed." ;
@@ -154,6 +219,27 @@
     rg:name "Inadequate electrical isolation" ;
     rg:status "Active" .
 
+<http://riskguard.org/ontology#cause/CAUSE-002> a rg:Cause ;
+    rg:causeType "RootCause" ;
+    rg:code "CAUSE-002" ;
+    rg:description "Degradación térmica de aisladores por humedad ambiental." ;
+    rg:name "Aislamiento envejecido en celda de media tensión" ;
+    rg:status "Active" .
+
+<http://riskguard.org/ontology#cause/CAUSE-003> a rg:Cause ;
+    rg:causeType "RootCause" ;
+    rg:code "CAUSE-003" ;
+    rg:description "Falta de inspección trimestral en puntos de anclaje de nave B." ;
+    rg:name "Anclaje de línea de vida sin certificación vigente" ;
+    rg:status "Active" .
+
+<http://riskguard.org/ontology#cause/CAUSE-004> a rg:Cause ;
+    rg:causeType "ContributingFactor" ;
+    rg:code "CAUSE-004" ;
+    rg:description "Acceso remoto directo con contraseña estática en servidor de monitoreo." ;
+    rg:name "Cuentas administrativas sin autenticación multifactor" ;
+    rg:status "Active" .
+
 <http://riskguard.org/ontology#control/CTRL-001> a rg:Control ;
     rg:code "CTRL-001" ;
     rg:controlType "Administrative" ;
@@ -162,6 +248,42 @@
     rg:hierarchyLevel "Administrative Control" ;
     rg:name "Lockout Tagout Procedure" ;
     rg:status "Active" .
+
+<http://riskguard.org/ontology#control/CTRL-002> a rg:Control ;
+    rg:code "CTRL-002" ;
+    rg:controlType "DetectiveControl" ;
+    rg:description "Detección óptica de destello y disparo ultrarrápido en < 2 ms." ;
+    rg:effectiveness 9.5e-01 ;
+    rg:hierarchyLevel "Engineering Controls" ;
+    rg:name "Relé de Protección contra Arco Eléctrico" ;
+    rg:status "Implemented" .
+
+<http://riskguard.org/ontology#control/CTRL-003> a rg:Control ;
+    rg:code "CTRL-003" ;
+    rg:controlType "PreventiveControl" ;
+    rg:description "Sistema doble gancho con absorbedor de energía para trabajo en altura." ;
+    rg:effectiveness 8.8e-01 ;
+    rg:hierarchyLevel "Engineering Controls" ;
+    rg:name "Línea de Vida Retráctil Certificada EN 360" ;
+    rg:status "Implemented" .
+
+<http://riskguard.org/ontology#control/CTRL-004> a rg:Control ;
+    rg:code "CTRL-004" ;
+    rg:controlType "PreventiveControl" ;
+    rg:description "Doble factor obligatorio y firewall industrial entre red IT y SCADA." ;
+    rg:effectiveness 9.2e-01 ;
+    rg:hierarchyLevel "Engineering Controls" ;
+    rg:name "Autenticación MFA y Segmentación VLAN OT" ;
+    rg:status "Implemented" .
+
+<http://riskguard.org/ontology#control/CTRL-005> a rg:Control ;
+    rg:code "CTRL-005" ;
+    rg:controlType "CorrectiveControl" ;
+    rg:description "Estibadores eléctricos y pausas activas cada 2 horas." ;
+    rg:effectiveness 7e-01 ;
+    rg:hierarchyLevel "Administrative Controls" ;
+    rg:name "Ayudas Mecánicas y Rotación de Puestos" ;
+    rg:status "Implemented" .
 
 <http://riskguard.org/ontology#incident/INC-001> a rg:Incident ;
     rg:code "INC-001" ;
@@ -173,6 +295,16 @@
     rg:status "Open" ;
     rg:title "Electrical shock during maintenance" .
 
+<http://riskguard.org/ontology#incident/INC-002> a rg:Incident ;
+    rg:code "INC-002" ;
+    rg:description "Se detectó deterioro en el aislamiento durante inspección." ;
+    rg:incidentDate "2026-09-05"^^xsd:date ;
+    rg:incidentType "Electrical Failure" ;
+    rg:locatedIn <http://riskguard.org/ontology#location/LOC-PLANT-01> ;
+    rg:severity "High" ;
+    rg:status "Open" ;
+    rg:title "Fallo de aislamiento eléctrico" .
+
 <http://riskguard.org/ontology#incident/INC-004> a rg:Incident ;
     rg:code "INC-004" ;
     rg:description "Inicio de sesion desde IP externa no autorizada con token de servicio." ;
@@ -182,13 +314,38 @@
     rg:status "Open" ;
     rg:title "Acceso anomalo en consola administrativa" .
 
+<http://riskguard.org/ontology#location/LOC-002> a rg:Location ;
+    rg:code "LOC-002" ;
+    rg:description "Infraestructura crítica de servidores, redes y respaldo energético." ;
+    rg:name "Centro de Datos & Servidores Core" .
+
+<http://riskguard.org/ontology#process/PROC-002> a rg:Process ;
+    rg:code "PROC-002" ;
+    rg:description "Control de privilegios, copias de seguridad y disponibilidad." ;
+    rg:name "Gestión de Accesos y Respaldo Crítico" .
+
 <http://riskguard.org/ontology#process/PROC-MAINT> a rg:Process ;
     rg:code "PROC-MAINT" ;
     rg:description "Preventive and corrective maintenance activities." ;
     rg:name "Equipment Maintenance" .
 
+<http://riskguard.org/ontology#area/AREA-003> a rg:Area ;
+    rg:code "AREA-003" ;
+    rg:description "Recepción, izaje, almacenamiento y despacho de materiales." ;
+    rg:name "Operaciones Logísticas y Almacén" .
+
+<http://riskguard.org/ontology#location/LOC-003> a rg:Location ;
+    rg:code "LOC-003" ;
+    rg:description "Operación de montacargas, estanterías altas y sustancias químicas." ;
+    rg:name "Bodega Logística y Almacenamiento" .
+
 <http://riskguard.org/ontology#location/LOC-PLANT-01> a rg:Location ;
     rg:code "LOC-PLANT-01" ;
     rg:description "Main industrial production facility." ;
     rg:name "Main Production Plant" .
+
+<http://riskguard.org/ontology#process/PROC-003> a rg:Process ;
+    rg:code "PROC-003" ;
+    rg:description "Operación en estanterías superiores y tránsito de montacargas." ;
+    rg:name "Trabajo en Alturas y Movimiento de Carga" .
 

@@ -1,3 +1,4 @@
+import "./styles/ui-fixes.css";
 import { useEffect, useMemo, useState } from "react";
 
 import DashboardView from "./views/DashboardView";

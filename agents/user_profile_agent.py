@@ -1,92 +1,83 @@
+"""UserProfileAgent: construye el perfil desde RDF y aprende de las interacciones."""
 import re
+from rdflib import Literal, RDF
+from semantic.graph_loader import load_graph, rg_ns, local, display, risk_code
+from semantic.feedback_store import FeedbackStore
 
-from agents.base_agent import BaseAgent
-from agents.policies.preference_policy import PreferencePolicy
-from app.database import SessionLocal
-from app.models.user_profile import UserInteraction, UserPreference
-
-_USER_CODE = re.compile(r"^[A-Za-z0-9_-]{1,50}$")
+USER_TYPES = {"user", "usuario", "userprofile", "profile", "person"}
+CODE_RE = re.compile(r"USR-[A-Za-z0-9]+")
+MAX_WEIGHT = 3
 
 
-class UserProfileAgent(BaseAgent):
-    """
-    Recolecta interacciones del usuario y actualiza sus preferencias
-    (gustos / disgustos). Persiste solo en SQLite; no modifica RDF.
-    """
+def user_code_of(g, node):
+    m = CODE_RE.search(str(node))
+    if m:
+        return m.group(0)
+    for o in g.objects(node, None):
+        if isinstance(o, Literal) and CODE_RE.fullmatch(str(o)):
+            return str(o)
+    return None
 
-    def __init__(self, session_factory=SessionLocal, policy=None):
-        super().__init__("UserProfileAgent")
-        self.agent_name = "UserProfileAgent"
-        self._session_factory = session_factory
-        self.policy = policy or PreferencePolicy()
+
+def user_nodes(g):
+    found = {}
+    for s, o in g.subject_objects(RDF.type):
+        if local(o).lower() in USER_TYPES:
+            code = user_code_of(g, s)
+            if code:
+                found[code] = s
+    return found
+
+
+def risk_categories(g, rg):
+    return {risk_code(g, rg, s): str(o) for s, o in g.subject_objects(rg.category)}
+
+
+def _values(g, node, keys, split=False):
+    out = []
+    for p, o in g.predicate_objects(node):
+        if any(k in local(p).lower() for k in keys):
+            v = display(g, o)
+            out.extend(x.strip() for x in v.split(",")) if split else out.append(v)
+    return [x for x in out if x]
+
+
+class UserProfileAgent:
+    name = "UserProfileAgent"
+
+    def __init__(self, store=None):
+        self.store = store or FeedbackStore()
 
     def analyze(self, context):
-        """context = {"user_code", "topic", "action", "item_code"(opcional)}"""
-        if not isinstance(context, dict):
-            raise TypeError("UserProfileAgent context must be a dictionary.")
-
-        user_code = context.get("user_code", "")
-        topic = (context.get("topic") or "").strip()
-        action = context.get("action")
-
-        if not _USER_CODE.match(user_code):
-            raise ValueError("Invalid user code")
-        if not topic or len(topic) > 100:
-            raise ValueError("Invalid topic")
-        if not self.policy.is_valid_action(action):
-            raise ValueError(f"Unknown action: {action}")
-
-        with self._session_factory() as db:
-            db.add(UserInteraction(
-                user_code=user_code,
-                item_code=context.get("item_code"),
-                topic=topic,
-                action=action,
-            ))
-
-            pref = (
-                db.query(UserPreference)
-                .filter_by(user_code=user_code, topic=topic)
-                .first()
-            )
-            if pref is None:
-                pref = UserPreference(
-                    user_code=user_code, topic=topic, score=0.0, interactions=0
-                )
-                db.add(pref)
-
-            pref.score = self.policy.update_score(pref.score or 0.0, action)
-            pref.interactions = (pref.interactions or 0) + 1
-            db.commit()
-
-        return self.get_profile(user_code)
-
-    def get_profile(self, user_code):
-        if not _USER_CODE.match(user_code):
-            raise ValueError("Invalid user code")
-
-        with self._session_factory() as db:
-            prefs = (
-                db.query(UserPreference)
-                .filter_by(user_code=user_code)
-                .order_by(UserPreference.score.desc())
-                .all()
-            )
-            rows = [
-                {
-                    "topic": p.topic,
-                    "score": p.score,
-                    "interactions": p.interactions,
-                    "label": self.policy.classify(p.score),
-                }
-                for p in prefs
-            ]
-
+        code = context["user_code"]
+        g = load_graph()
+        rg = rg_ns(g)
+        node = user_nodes(g).get(code)
+        ratings = self.store.ratings(code)
+        cats = risk_categories(g, rg)
+        weights = {}
+        for risk, val in ratings.items():
+            cat = cats.get(risk)
+            if cat:
+                weights[cat] = max(-MAX_WEIGHT, min(MAX_WEIGHT, weights.get(cat, 0) + val))
         return {
-            "success": True,
-            "agent": self.agent_name,
-            "user_code": user_code,
-            "likes": [r for r in rows if r["label"] == "like"],
-            "dislikes": [r for r in rows if r["label"] == "dislike"],
-            "neutral": [r for r in rows if r["label"] == "neutral"],
+            "agent": self.name,
+            "user_code": code,
+            "known_user": node is not None,
+            "interests": _values(g, node, ("interest", "interes"), split=True) if node else [],
+            "area": _values(g, node, ("area",)) if node else [],
+            "process": _values(g, node, ("process", "proceso")) if node else [],
+            "ratings": ratings,
+            "likes": sum(1 for v in ratings.values() if v > 0),
+            "dislikes": sum(1 for v in ratings.values() if v < 0),
+            "learned_weights": weights,
         }
+
+    def record_interaction(self, user_code, risk_code_, rating):
+        g = load_graph()
+        if risk_code_ not in risk_categories(g, rg_ns(g)):
+            raise ValueError(f"Riesgo desconocido: {risk_code_}")
+        self.store.add(user_code, risk_code_, rating)
+        profile = self.analyze({"user_code": user_code})
+        self.store.set_preferences(user_code, profile["learned_weights"])
+        return profile

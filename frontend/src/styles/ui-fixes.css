@@ -1,0 +1,86 @@
+/* 1. Arreglo de tablas cortadas y scroll horizontal fluido */
+.table-container, 
+div:has(> table) {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+th, td {
+  vertical-align: middle;
+}
+
+/* 2. Arreglo de píldoras de estado aplastadas (Active, Partial, Implemented, Not Implemented) */
+span[class*="badge"],
+span[class*="pill"],
+td span {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap !important;
+  padding: 0.25rem 0.65rem !important;
+  border-radius: 9999px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  min-width: max-content;
+}
+
+/* Mejorar contraste de píldoras verdes (Active / Implemented) */
+span[style*="green"],
+.bg-green-500, .bg-emerald-500, .bg-green-600 {
+  background-color: #dcfce7 !important;
+  color: #166534 !important;
+  border: 1px solid #86efac !important;
+}
+
+/* 3. Evitar que los <select> se corten o rompan el layout */
+select {
+  max-width: 100%;
+  min-width: 135px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 0.4rem 1.75rem 0.4rem 0.65rem;
+  border-radius: 0.5rem;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  position: relative;
+  z-index: 20;
+}
+
+select:focus {
+  z-index: 50;
+  outline: 2px solid #2563eb;
+}
+
+/* 4. Separación entre botones de acción (Edit / Delete / Analyze) */
+td:last-child {
+  white-space: nowrap;
+}
+
+td:last-child button,
+td:last-child a {
+  margin-right: 0.4rem;
+}
+
+td:last-child button:last-child,
+td:last-child a:last-child {
+  margin-right: 0;
+}
+
+/* 5. Mejorar contraste de etiquetas (Labels) en formularios como New Incident */
+form label {
+  color: #334155 !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  margin-bottom: 0.35rem;
+  display: block;
+}

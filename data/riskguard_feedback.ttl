@@ -1,0 +1,14 @@
+@prefix rgf: <http://riskguard.local/feedback#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+rgf:fb-b3fe147a1f1f a rgf:Feedback ;
+    rgf:rating 1 ;
+    rgf:risk "RISK-003" ;
+    rgf:timestamp "2026-12-03T01:43:55.287676+00:00"^^xsd:dateTime ;
+    rgf:user "USR-001" .
+
+rgf:pref-USR-001-Cybersecurity a rgf:LearnedPreference ;
+    rgf:category "Cybersecurity" ;
+    rgf:user "USR-001" ;
+    rgf:weight 1.0 .
+

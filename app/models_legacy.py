@@ -406,6 +406,11 @@ class Control(Base):
 
     description = Column(Text)
 
+    owner = Column(String(100))
+    implementation_date = Column(Date)
+    control_class = Column(String(20))
+    hierarchy_rank = Column(Integer)
+
     control_type = Column(
         String(100),
         nullable=True

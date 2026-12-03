@@ -1,32 +1,80 @@
-from typing import List, Dict, Any
-from fastapi import FastAPI, HTTPException
-from application.services.semantic_service import SemanticService
+from typing import Optional
+from fastapi import APIRouter, HTTPException, Query
+from pydantic import BaseModel, Field
+from agents.user_profile_agent import UserProfileAgent, user_nodes
+from agents.profile_recommendation_agent import ProfileRecommendationAgent
+from semantic import sparql_catalog
+from semantic.feedback_store import FeedbackStore
+from semantic.graph_loader import INFERRED_FILE, load_graph
+from semantic.reasoning import infer, report
 
-app = FastAPI(
-    title="RiskGuard Semantic API",
-    description="Endpoints para consulta y trazabilidad ontológica en RDF",
-    version="1.0.0"
-)
+router = APIRouter(prefix="/semantic", tags=["Semantic Web & Agents"])
 
-semantic_service = SemanticService("data/riskguard.ttl")
 
-@app.get("/health", tags=["Health"])
-def health_check():
-    return {"status": "ok", "rdf_file": "data/riskguard.ttl"}
+def _agents():
+    store = FeedbackStore()
+    pa = UserProfileAgent(store)
+    return pa, ProfileRecommendationAgent(store, pa)
 
-@app.get("/api/v1/semantic/risks/critical", response_model=List[Dict[str, Any]], tags=["Semantic Risks"])
-def get_critical_risks():
+
+class FeedbackIn(BaseModel):
+    user_code: str
+    risk_code: str
+    rating: int = Field(..., description="1 = like, -1 = dislike")
+
+
+class SparqlIn(BaseModel):
+    query_id: Optional[str] = None
+    params: dict = {}
+    query: Optional[str] = None
+
+
+@router.get("/users")
+def users():
+    return sorted(user_nodes(load_graph()))
+
+
+@router.get("/profile/{user_code}")
+def profile(user_code: str):
+    return _agents()[0].analyze({"user_code": user_code})
+
+
+@router.post("/feedback")
+def feedback(body: FeedbackIn):
     try:
-        return semantic_service.get_critical_risks()
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error consultando riesgos críticos: {str(e)}")
+        return _agents()[0].record_interaction(body.user_code, body.risk_code, body.rating)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
 
-@app.get("/api/v1/semantic/traceability/{risk_code}", response_model=List[Dict[str, Any]], tags=["Semantic Traceability"])
-def get_risk_traceability(risk_code: str):
-    traceability = semantic_service.get_risk_traceability(risk_code)
-    if not traceability:
-        raise HTTPException(
-            status_code=404, 
-            detail=f"No se encontró trazabilidad ni registro para el código de riesgo: '{risk_code}'"
-        )
-    return traceability
+
+@router.get("/recommendations/{user_code}")
+def recommendations(user_code: str, top_k: int = Query(5, ge=1, le=50)):
+    return _agents()[1].analyze({"user_code": user_code, "top_k": top_k})
+
+
+@router.get("/sparql/queries")
+def sparql_queries():
+    return sparql_catalog.list_queries()
+
+
+@router.post("/sparql/run")
+def sparql_run(body: SparqlIn):
+    try:
+        if body.query:
+            return sparql_catalog.run_custom(body.query)
+        return sparql_catalog.run(body.query_id or "", body.params)
+    except KeyError:
+        raise HTTPException(404, "query_id no existe")
+    except Exception as e:
+        raise HTTPException(400, str(e))
+
+
+@router.get("/reasoning/report")
+def reasoning_report():
+    return report()
+
+
+@router.post("/reasoning/run")
+def reasoning_run():
+    infer(load_graph()).serialize(destination=str(INFERRED_FILE), format="turtle")
+    return report()

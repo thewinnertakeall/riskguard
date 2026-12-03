@@ -1,0 +1,110 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rg: <http://riskguard.org/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://riskguard.org/ontology#control/CTRL-001> rg:mitigates <http://riskguard.org/ontology#risk/RISK-001> .
+
+<http://riskguard.org/ontology#control/CTRL-002> rg:mitigates <http://riskguard.org/ontology#risk/RISK-001> .
+
+<http://riskguard.org/ontology#control/CTRL-003> rg:mitigates <http://riskguard.org/ontology#risk/RISK-002> .
+
+<http://riskguard.org/ontology#control/CTRL-004> rg:mitigates <http://riskguard.org/ontology#risk/RISK-003> .
+
+<http://riskguard.org/ontology#control/CTRL-005> rg:mitigates <http://riskguard.org/ontology#risk/RISK-004> .
+
+<http://riskguard.org/ontology#risk/RISK-005> a rg:LowRisk,
+        rg:UncontrolledRisk .
+
+<http://riskguard.org/ontology#risk/T-NAT-001> a rg:CriticalRisk,
+        rg:PriorityRisk,
+        rg:UncontrolledRisk .
+
+<http://riskguard.org/ontology#risk/T-NAT-002> a rg:HighRisk,
+        rg:PriorityRisk,
+        rg:UncontrolledRisk .
+
+<http://riskguard.org/ontology#risk/T-NAT-003> a rg:HighRisk,
+        rg:PriorityRisk,
+        rg:UncontrolledRisk .
+
+<http://riskguard.org/ontology#risk/T-SOC-001> a rg:HighRisk,
+        rg:PriorityRisk,
+        rg:UncontrolledRisk .
+
+<http://riskguard.org/ontology#risk/T-SOC-002> a rg:HighRisk,
+        rg:PriorityRisk,
+        rg:UncontrolledRisk .
+
+<http://riskguard.org/ontology#risk/T-SOC-003> a rg:HighRisk,
+        rg:PriorityRisk,
+        rg:UncontrolledRisk .
+
+<http://riskguard.org/ontology#risk/T-TEC-002> a rg:HighRisk,
+        rg:PriorityRisk,
+        rg:UncontrolledRisk .
+
+<http://riskguard.org/ontology#risk/T-TEC-003> a rg:HighRisk,
+        rg:PriorityRisk,
+        rg:UncontrolledRisk .
+
+<http://riskguard.org/ontology#risk/T-TEC-004> a rg:CriticalRisk,
+        rg:PriorityRisk,
+        rg:UncontrolledRisk .
+
+rg:LowRisk a owl:Class ;
+    rdfs:subClassOf rg:Risk ;
+    owl:disjointWith rg:CriticalRisk,
+        rg:HighRisk,
+        rg:MediumRisk ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty rg:riskScore ;
+            owl:someValuesFrom [ a rdfs:Datatype ;
+                    owl:onDatatype xsd:integer ;
+                    owl:withRestrictions ( [ xsd:minInclusive 1 ] [ xsd:maxInclusive 4 ] ) ] ] .
+
+<http://riskguard.org/ontology#risk/RISK-002> a rg:HighRisk,
+        rg:PriorityRisk .
+
+<http://riskguard.org/ontology#risk/RISK-003> a rg:HighRisk,
+        rg:PriorityRisk .
+
+<http://riskguard.org/ontology#risk/RISK-004> a rg:MediumRisk .
+
+rg:MediumRisk a owl:Class ;
+    rdfs:subClassOf rg:Risk ;
+    owl:disjointWith rg:CriticalRisk,
+        rg:HighRisk ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty rg:riskScore ;
+            owl:someValuesFrom [ a rdfs:Datatype ;
+                    owl:onDatatype xsd:integer ;
+                    owl:withRestrictions ( [ xsd:minInclusive 5 ] [ xsd:maxInclusive 9 ] ) ] ] .
+
+<http://riskguard.org/ontology#risk/RISK-001> a rg:CriticalRisk,
+        rg:PriorityRisk .
+
+rg:CriticalRisk a owl:Class ;
+    rdfs:subClassOf rg:Risk ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty rg:riskScore ;
+            owl:someValuesFrom [ a rdfs:Datatype ;
+                    owl:onDatatype xsd:integer ;
+                    owl:withRestrictions ( [ xsd:minInclusive 17 ] [ xsd:maxInclusive 25 ] ) ] ] .
+
+rg:UncontrolledRisk a owl:Class ;
+    rdfs:subClassOf rg:Risk .
+
+rg:HighRisk a owl:Class ;
+    rdfs:subClassOf rg:Risk ;
+    owl:disjointWith rg:CriticalRisk ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty rg:riskScore ;
+            owl:someValuesFrom [ a rdfs:Datatype ;
+                    owl:onDatatype xsd:integer ;
+                    owl:withRestrictions ( [ xsd:minInclusive 10 ] [ xsd:maxInclusive 16 ] ) ] ] .
+
+rg:PriorityRisk a owl:Class ;
+    rdfs:subClassOf rg:Risk .
+

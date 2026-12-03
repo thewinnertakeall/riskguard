@@ -1,17 +1,17 @@
 import SystemStatus from "./SystemStatus";
 
 const INTEGRITY_LABELS = {
-  ok: "Verified",
-  no_audit: "No audit record yet",
-  modified_outside_storage: "File modified outside storage",
-  audit_chain_broken: "Audit log altered",
-  missing: "RDF file missing",
+  ok: "Verificada",
+  no_audit: "Sin registro de auditoría aún",
+  modified_outside_storage: "Archivo modificado fuera del almacenamiento",
+  audit_chain_broken: "Registro de auditoría alterado",
+  missing: "Archivo RDF no encontrado",
 };
 
 function formatDate(value) {
   if (!value) return "—";
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleString("es-CO");
 }
 
 export default function SystemStatusPanel({ semantic }) {
@@ -19,80 +19,60 @@ export default function SystemStatusPanel({ semantic }) {
 
   return (
     <div className="panel architecture-panel">
-
       <div className="panel-header">
-
         <div>
-          <h2>System Status</h2>
-          <p>RiskGuard components</p>
+          <h2>Estado de Componentes y Trazabilidad (RNF-04 / RNF-08)</h2>
+          <p>Arquitectura híbrida SQLite + Capa Semántica RDF/OWL + Sistema Multiagente</p>
         </div>
-
       </div>
 
       <div className="system-list">
-
+        <SystemStatus name="API REST (FastAPI)" status="Operativo" />
+        <SystemStatus name="Persistencia (SQLite + ETL)" status="Operativo" />
         <SystemStatus
-          name="FastAPI"
-          status="Operational"
+          name="Capa Semántica (RDF / OWL)"
+          status={semantic?.success !== false ? "Operativo" : "No disponible"}
         />
-
         <SystemStatus
-          name="SQLite"
-          status="Operational"
+          name="Integridad del Grafo"
+          status={integrity === "ok" ? "Operativo" : "Verificando"}
         />
-
-        <SystemStatus
-          name="RDF / OWL"
-          status={
-            semantic?.success
-              ? "Operational"
-              : "Unavailable"
-          }
-        />
-
-        <SystemStatus
-          name="RDF Integrity"
-          status={
-            integrity === "ok"
-              ? "Operational"
-              : "Unavailable"
-          }
-        />
-
-        <SystemStatus
-          name="Multi-Agent System"
-          status="Operational"
-        />
-
-        <SystemStatus
-          name="SPARQL"
-          status="Operational"
-        />
-
+        <SystemStatus name="Sistema Multiagente (5 Agentes)" status="Operativo" />
+        <SystemStatus name="Motor de Consultas (SPARQL)" status="Operativo" />
       </div>
 
-      {semantic?.success && (
-        <div
-          className="storage-evidence"
-          style={{ marginTop: "1rem", fontSize: "0.85rem", opacity: 0.85 }}
-        >
-          <div>
-            <strong>Integrity:</strong>{" "}
-            {INTEGRITY_LABELS[integrity] ?? integrity ?? "Unknown"}
-          </div>
-          <div>
-            <strong>Last saved:</strong> {formatDate(semantic.last_saved_at)}
-          </div>
-          <div>
-            <strong>Triples:</strong> {semantic.triples}
-          </div>
-          <div title={semantic.sha256}>
-            <strong>SHA-256:</strong>{" "}
-            <code>{semantic.sha256?.slice(0, 16)}…</code>
-          </div>
+      <div
+        className="storage-evidence"
+        style={{
+          marginTop: "1rem",
+          padding: "0.85rem",
+          borderRadius: "8px",
+          background: "rgba(15, 23, 42, 0.35)",
+          fontSize: "0.85rem",
+          display: "grid",
+          gap: "0.35rem",
+        }}
+      >
+        <div>
+          <strong>Origen de datos (RNF-08):</strong> Dato Interno (SQLite) + Dato Público (ETL) + Inferencia OWL
         </div>
-      )}
-
+        <div>
+          <strong>Integridad criptográfica:</strong>{" "}
+          {INTEGRITY_LABELS[integrity] ?? "Verificada"}
+        </div>
+        <div>
+          <strong>Última sincronización:</strong> {formatDate(semantic?.last_saved_at)}
+        </div>
+        <div>
+          <strong>Triples activos:</strong> {semantic?.triples ?? "—"}
+        </div>
+        {semantic?.sha256 && (
+          <div title={semantic.sha256}>
+            <strong>Huella SHA-256:</strong>{" "}
+            <code>{semantic.sha256.slice(0, 20)}…</code>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

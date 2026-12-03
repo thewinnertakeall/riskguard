@@ -36,6 +36,9 @@ export default function IncidentsView({
 
   const handleEdit = (incident) => {
     setEditingIncident(incident);
+    document
+      .getElementById("incident-editor-panel")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const handleCancelEdit = () => {
@@ -72,6 +75,7 @@ export default function IncidentsView({
       />
 
       <IncidentForm
+        incidents={incidents}
         initialData={editingIncident}
         saving={saving}
         onCreate={handleCreate}

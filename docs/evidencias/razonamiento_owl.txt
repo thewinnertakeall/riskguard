@@ -1,0 +1,8 @@
+Triples inferidos: 111 -> /home/thewinnertakeall/projects/riskguard/data/riskguard_inferred.ttl
+  LowRisk: ['RISK-005']
+  MediumRisk: ['RISK-004']
+  HighRisk: ['RISK-002', 'RISK-003', 'T-NAT-002', 'T-NAT-003', 'T-SOC-001', 'T-SOC-002', 'T-SOC-003', 'T-TEC-002', 'T-TEC-003']
+  CriticalRisk: ['RISK-001', 'T-NAT-001', 'T-TEC-004']
+  PriorityRisk: ['RISK-001', 'RISK-002', 'RISK-003', 'T-NAT-001', 'T-NAT-002', 'T-NAT-003', 'T-SOC-001', 'T-SOC-002', 'T-SOC-003', 'T-TEC-002', 'T-TEC-003', 'T-TEC-004']
+  UncontrolledRisk: ['RISK-005', 'T-NAT-001', 'T-NAT-002', 'T-NAT-003', 'T-SOC-001', 'T-SOC-002', 'T-SOC-003', 'T-TEC-002', 'T-TEC-003', 'T-TEC-004']
+Inconsistencias nivel guardado vs inferido: [{'code': 'RISK-002', 'score': 16, 'stored_level': 'Critical', 'inferred_level': 'High'}]

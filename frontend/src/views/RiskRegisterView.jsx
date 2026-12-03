@@ -32,6 +32,7 @@ export default function RiskRegisterView({
   const [editingRisk, setEditingRisk] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState("");
   const [search, setSearch] = useState("");
   const [levelFilter, setLevelFilter] = useState("All");
   const [statusFilter, setStatusFilter] = useState("All");
@@ -58,9 +59,26 @@ export default function RiskRegisterView({
     });
   }, [risks, search, levelFilter, statusFilter]);
 
+  function computeRiskLevel(score) {
+    if (score >= 16) return "Critical";
+    if (score >= 10) return "High";
+    if (score >= 5) return "Medium";
+    return "Low";
+  }
+
+  function nextRiskCode() {
+    const nums = risks
+      .map((r) => String(r.code || "").match(/(\d+)$/))
+      .filter(Boolean)
+      .map((m) => Number(m[1]));
+    const next = (nums.length ? Math.max(...nums) : 0) + 1;
+    return `RISK-${String(next).padStart(3, "0")}`;
+  }
+
   function openCreateForm() {
     setEditingRisk(null);
-    setForm(EMPTY_FORM);
+    setFormError("");
+    setForm({ ...EMPTY_FORM, code: nextRiskCode() });
     setShowForm(true);
   }
 
@@ -96,10 +114,17 @@ export default function RiskRegisterView({
   function handleChange(event) {
     const { name, value } = event.target;
 
-    setForm((current) => ({
-      ...current,
-      [name]: value
-    }));
+    setForm((current) => {
+      const updated = { ...current, [name]: value };
+      if (name === "probability" || name === "impact") {
+        const p = Math.min(5, Math.max(1, Number(updated.probability) || 1));
+        const i = Math.min(5, Math.max(1, Number(updated.impact) || 1));
+        const score = p * i;
+        updated.risk_score = score;
+        updated.risk_level = computeRiskLevel(score);
+      }
+      return updated;
+    });
   }
 
   async function handleSubmit(event) {
@@ -148,6 +173,7 @@ export default function RiskRegisterView({
       closeForm();
     } catch (error) {
       console.error("Error saving risk:", error);
+      setFormError(error?.message || "No se pudo guardar el riesgo. Verifica que el código no esté duplicado.");
     } finally {
       setSaving(false);
     }
@@ -439,6 +465,12 @@ export default function RiskRegisterView({
                 </label>
               </div>
 
+              {formError && (
+                <div className="error-message" style={{ marginTop: "0.75rem" }}>
+                  {formError}
+                </div>
+              )}
+
               <div className="modal-footer">
                 <button
                   type="button"
@@ -457,8 +489,8 @@ export default function RiskRegisterView({
                   {saving
                     ? "Saving..."
                     : editingRisk
-                      ? "Save Changes"
-                      : "Create Risk"}
+                      ? "Guardar Cambios"
+                      : "Guardar Riesgo"}
                 </button>
               </div>
             </form>

@@ -28,3 +28,15 @@ dist/
 *.db
 *.sqlite
 apache-jena-*/
+venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+frontend/dist/
+frontend/test-results/
+frontend/audit-*.png
+data/backups/
+backups/
+*.bak
+*.before-*
+.env

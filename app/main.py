@@ -785,6 +785,23 @@ from semantic.user_routes import router as semantic_users_router
 app.include_router(semantic_users_router)
 
 
+@app.get("/api/semantic/graph")
+def semantic_visual_graph():
+    """Return nodes and relationships from RDF/OWL graph for visualization."""
+    from semantic.graph_visualizer import build_visual_graph
+    return build_visual_graph()
+
+
+@app.post("/api/semantic/sparql")
+def semantic_run_sparql(payload: dict):
+    """Execute read-only SPARQL SELECT queries against the ontology + RDF graph."""
+    from semantic.graph_visualizer import execute_sparql_select
+    try:
+        return execute_sparql_select(payload.get("query", ""))
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
 @app.get("/api/semantic/overview")
 def semantic_overview():
     """Datasets, counts and SPARQL queries behind the recommendation."""
@@ -823,3 +840,14 @@ app.include_router(dataset_catalog_router)
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
+
+
+@app.get("/api/v2/iso27001/incident-crosswalk")
+def iso27001_incident_crosswalk():
+    from semantic.iso_bridge import get_iso_crosswalk
+    return get_iso_crosswalk()
+
+
+# --- semantic/agents router ---
+from api.semantic_router import router as _semantic_router
+app.include_router(_semantic_router)

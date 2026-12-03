@@ -125,6 +125,13 @@ class ControlBase(BaseModel):
 
     status: str = "Active"
 
+    owner: Optional[str] = Field(default=None, max_length=100)
+    implementation_date: Optional[date] = None
+    control_class: Optional[str] = Field(
+        default=None, pattern="^(Preventive|Detective|Corrective)$"
+    )
+    hierarchy_rank: Optional[int] = Field(default=None, ge=1, le=5)
+
 
 class ControlCreate(ControlBase):
     pass
@@ -145,6 +152,13 @@ class ControlUpdate(BaseModel):
     )
 
     status: Optional[str] = None
+
+    owner: Optional[str] = Field(default=None, max_length=100)
+    implementation_date: Optional[date] = None
+    control_class: Optional[str] = Field(
+        default=None, pattern="^(Preventive|Detective|Corrective)$"
+    )
+    hierarchy_rank: Optional[int] = Field(default=None, ge=1, le=5)
 
 
 class ControlResponse(ControlBase):
